@@ -4,6 +4,14 @@
 
 > Lộ trình vibe coding từ ý tưởng mơ hồ đến sản phẩm chạy trên internet — dành cho người chưa biết gì.
 
+### Translations | Ngôn ngữ
+
+| Ngôn ngữ | File |
+|---|---|
+| [English](./Translations/README-en.md) | `Translations/README-en.md` |
+
+---
+
 - [Vibe Coding là gì?](#vibe-coding-là-gì)
 - [Chọn AI coding agent nào?](#chọn-ai-coding-agent-nào)
 - [Cài đặt môi trường](#cài-đặt-môi-trường)
