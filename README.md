@@ -754,8 +754,8 @@ claude plugin marketplace add davila7/claude-code-templates
 
 1. `**test-driven-development`** - Viết test trước, code sau, refactor cuối
 2. `**git-commit-helper`** - Viết commit message theo Conventional Commits
-3. `**debugger**` - Debug có hệ thống, không phải guess
-4. `**security-audit**` - Kiểm tra lỗ hổng bảo mật
+3. `**debugger`** - Debug có hệ thống, không phải guess
+4. `**security-audit`** - Kiểm tra lỗ hổng bảo mật
 
 ### Cho Cursor
 
@@ -799,8 +799,8 @@ claude plugin marketplace add davila7/claude-code-templates
 
 1. `**test-driven-development`** - Viết test trước, code sau, refactor cuối
 2. `**git-commit-helper`** - Viết commit message theo Conventional Commits
-3. `**debugger**` - Debug có hệ thống, không phải guess
-4. `**security-audit**` - Kiểm tra lỗ hổng bảo mật
+3. `**debugger`** - Debug có hệ thống, không phải guess
+4. `**security-audit`** - Kiểm tra lỗ hổng bảo mật
 
 ## MCP Servers thiết yếu
 
