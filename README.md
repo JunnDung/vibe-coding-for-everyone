@@ -19,7 +19,7 @@
 - [Workflow từ ý tưởng đến sản phẩm](#workflow-từ-ý-tưởng-đến-sản-phẩm)
 - [Memory Bank - Bộ nhớ dự án](#memory-bank---bộ-nhớ-dự-án)
 - [Prompts cho AI agent](#prompts-cho-ai-agent)
-- [Skills, Plugins, MCP, Rules, Commands, Hooks, Subagents](#skills-plugins-mcp-commands-hooks-và-subagents)
+- [Skills, Plugins, MCP, Commands, Hooks và Subagents](#skills-plugins-mcp-commands-hooks-và-subagents)
 - [AI Agent Ecosystem - Repos đáng explore](#ai-agent-ecosystem---repos-đáng-explore)
 - [Skills & Plugins đáng cài nhất](#skills--plugins-đáng-cài-nhất)
 - [MCP Servers thiết yếu](#mcp-servers-thiết-yếu)
@@ -62,32 +62,35 @@ AI giỏi khi có **context rõ ràng.** Không có kế hoạch → AI quên ý
 
 Để bắt đầu vibe coding, bạn chỉ cần **một trong hai** công cụ sau:
 
-- **Claude Opus 4.7** — trong **Claude Code**
-- **OpenAI GPT-5.5 (high)** — trong **Codex CLI** hoặc Codex App (Plus subscription ~$20/tháng)
+- **Claude Opus 4.8** — trong **Claude Code** (model mới nhất, xhigh effort mặc định)
+- **Claude Fable 5** — trong **Claude Code** (Mythos-class, context 1M tokens, June 2026)
+- **GPT-5.5 (high)** — trong **Codex CLI** hoặc Codex App (Plus subscription ~$20/tháng)
+- **GitHub Copilot CLI** — với rubber duck agent, voice input, `/every` và `/after` commands
 
-> Guide này dùng cho cả CLI (terminal) lẫn VS Code extension. Repo này tập trung vào Claude Code và Codex CLI.
+> Guide này tập trung vào Claude Code và Codex CLI. SKILL.md và MCP tương thích với cả Claude Code, Codex CLI, Cursor, và Gemini CLI.
 
 ### So sánh nhanh
 
 
-| Tiêu chí            | Claude Code                  | Codex CLI                     |
-| ------------------- | ---------------------------- | ----------------------------- |
-| **Model mạnh nhất** | Claude Opus 4.7              | GPT-5.5 (high)                |
-| **Model miễn phí**  | Claude Sonnet 4.7 (Pro)      | GPT-4o (free tier)            |
-| **Hoạt động ở**     | Terminal / IDE / VS Code ext | Terminal / VS Code ext        |
-| **Khả năng**        | Multi-file, deep reasoning   | Multi-file, GitHub-native     |
-| **Chi phí**         | Cần Claude Pro / API key     | Free (OpenAI free tier)       |
-| **Skills**          | SKILL.md (chuẩn)             | SKILL.md (chuẩn)              |
-| **MCP**             | Hỗ trợ mạnh                  | Hỗ trợ                        |
-| **GitHub-native**   | Có                           | Rất mạnh                      |
-| **Phù hợp**         | Deep work, refactor phức tạp | Daily tasks, fast prototyping |
+| Tiêu chí             | Claude Code                   | Codex CLI                     |
+| -------------------- | ---------------------------- | ----------------------------- |
+| **Model mạnh nhất**  | Claude Opus 4.8               | GPT-4.5                       |
+| **Model rẻ nhất** | Claude Sonnet 4.8 (Pro, $20/tháng) | GPT-4o (free tier)             |
+| **Hoạt động ở**      | Terminal / IDE / VS Code ext  | Terminal / VS Code ext         |
+| **Khả năng**         | Multi-file, deep reasoning   | Multi-file, GitHub-native     |
+| **Chi phí**          | Cần Claude Pro / API key      | Free (OpenAI free tier)       |
+| **Skills**           | SKILL.md (chuẩn)              | SKILL.md (chuẩn)              |
+| **MCP**              | Hỗ trợ mạnh                   | Hỗ trợ                        |
+| **GitHub-native**    | Có                            | Rất mạnh                      |
+| **Deep Research**     | Sonnet 4.8 + Opus 4.8        | Tích hợp sẵn                  |
+| **Phù hợp**          | Deep work, refactor phức tạp  | Daily tasks, fast prototyping  |
 
 
 ### Khuyến nghị
 
 - **Người mới muốn GUI:** Bắt đầu với **Cursor** (AI tích hợp, thân thiện)
 - **Ngân sách hạn chế:** Dùng **Codex CLI** (OpenAI free tier)
-- **Cần deep reasoning:** Dùng **Claude Code** (Claude Opus 4.7)
+- **Cần deep reasoning:** Dùng **Claude Code** (Claude Opus 4.8)
 - **Kết hợp:** Cả hai — Codex cho task nhanh, Claude Code cho task phức tạp
 
 > **Điểm quan trọng:** Skills (SKILL.md) và MCP tương thích với **cả hai** agent. Skills viết cho Claude Code có thể dùng cho Codex và ngược lại.
@@ -200,6 +203,16 @@ Version:    Git + GitHub
 - Tailwind: Viết CSS nhanh, AI viết rất tự nhiên
 - Supabase: PostgreSQL + Auth có sẵn, miễn phí, docs rõ ràng
 - Vercel: Push GitHub → auto deploy, miễn phí
+
+**Stack variants (2026):**
+
+| Use case | Stack |
+|----------|-------|
+| Rapid prototyping | Next.js + Supabase + Vercel |
+| Full-stack AI app | Next.js + Vercel AI SDK + Supabase |
+| Content-heavy site | Astro v6 + Vercel |
+| Python AI backend | FastAPI + Neon + Railway |
+| Edge-first | Cloudflare Workers + D1 + R2 |
 
 ---
 
@@ -989,6 +1002,7 @@ NEXT_PUBLIC_SUPABASE_ANON_KEY=eyJxxx
 ```
 🚨 VÀNG: AI sinh code NHANH nhưng KHÔNG BẢO MẬT.
 LUÔN kiểm tra security trước deploy.
+Ap dụng OWASP Top 10 for LLM 2025 + OWASP Agentic AI 2026.
 ```
 
 ### Tuyệt đối không làm
@@ -999,6 +1013,31 @@ LUÔN kiểm tra security trước deploy.
 ❌ Gửi secret lên GitHub
 ❌ Validate chỉ phía frontend cho critical operations
 ```
+
+### MCP Security (2026)
+
+```markdown
+Khi dùng MCP servers, chú ý:
+- [ ] Chỉ cài MCP server từ nguồn đáng tin
+- [ ] Review quyền MCP server trước khi cấp
+- [ ] Không đưa MCP server untrusted vào production
+- [ ] Rate limiting trên MCP endpoints
+- [ ] Audit log cho MCP tool calls
+- [ ] Sanitize input trước khi gửi qua MCP
+```
+
+### OWASP Top 10 for Agentic AI (2026)
+
+```markdown
+Với AI agents có action capabilities:
+- [ ] **Excessive Agency**: Giới hạn actions mà agent được phép làm
+- [ ] **Goal Hijacking**: Validate agent goals không bị thay đổi
+- [ ] **Sandboxing**: Chạy agent trong sandboxed environment
+- [ ] **Human-in-the-loop**: Confirm destructive actions
+- [ ] **Credential Management**: Agent không access credentials trực tiếp
+```
+
+Reference: [OWASP Top 10 for Agentic AI](https://genai.owasp.org/)
 
 ### Sample .gitignore
 
@@ -1160,6 +1199,9 @@ git remote set-url origin https://github.com/user/repo.git
 | Trellis      | Generate 3D assets                | [https://trellis3d.ai](https://trellis3d.ai)                                                     |
 | Tripo        | Generate 3D assets                | [https://tripo3d.ai](https://tripo3d.ai)                                                         |
 
+| [Claude Fable](https://www.anthropic.com/claude-fable) | Image generation voi AI agent     | [https://www.anthropic.com/claude-fable](https://www.anthropic.com/claude-fable) |
+| [Gemini CLI](https://github.com/google/gemini-cli)   | Google AI CLI voi Gemini model   | [https://github.com/google/gemini-cli](https://github.com/google/gemini-cli) |
+
 
 ### Backend & Deployment
 
@@ -1171,12 +1213,24 @@ git remote set-url origin https://github.com/user/repo.git
 | Vercel   | [https://vercel.com/](https://vercel.com/)                   |
 
 
+### AI Agent Frameworks (2026)
+
+| Framework | Language | Use case |
+|-----------|----------|----------|
+| [PydanticAI](https://ai.pydantic.dev/) | Python | Type-safe AI agents |
+| [LangGraph](https://langchain-ai.github.io/langgraph/) | Python/JS | Complex AI workflows |
+| [CrewAI](https://crewai.com/) | Python | Multi-agent systems |
+| [AutoGen](https://microsoft.github.io/autogen/) | Python | Microsoft agent framework |
+| [Dify](https://dify.ai/) | Self-hosted | No-code AI workflows |
+
 ### Communities & Learning
 
 
 | Tài nguyên                     | Link                                                                                   |
 | ------------------------------ | -------------------------------------------------------------------------------------- |
 | roadmap.sh - Vibe Coding Tools | [https://roadmap.sh/vibe-coding/best-tools](https://roadmap.sh/vibe-coding/best-tools) |
+| OWASP Top 10 for LLM 2025 | [https://owasp.org/www-project-top-10-for-llm-applications/](https://owasp.org/www-project-top-10-for-llm-applications/) |
+| OWASP Agentic AI Top 10 2026 | [https://genai.owasp.org/](https://genai.owasp.org/) |
 
 
 ---
