@@ -4,642 +4,1443 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vibe Coding for Everyone — Context Engineering &amp; SDD Toolkit</title>
-  <meta name="description" content="Zero-dependency CLI, templates, portable SKILL.md skills, and playbook for modern AI-assisted software engineering with Claude Code, Codex CLI, Cursor, Gemini CLI, and OpenCode." />
+  <meta name="description" content="Zero-dependency CLI, AGENTS.md templates, portable SKILL.md agent skills, and playbook for disciplined AI software engineering across Claude Code, Codex CLI, Cursor, Gemini CLI, and OpenCode." />
   <meta property="og:title" content="Vibe Coding for Everyone — Context Engineering & SDD Toolkit" />
-  <meta property="og:description" content="Stop chatting with AI. Start shipping production software. Scaffold AGENTS.md, CLAUDE.md, Cursor rules, Specs, Memory Bank & Skills in 30 seconds." />
+  <meta property="og:description" content="Stop chatting with AI. Ship structured production software. Scaffold AGENTS.md, CLAUDE.md, Cursor rules, SDD specs, Memory Bank & portable SKILL.md skills in 30 seconds." />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #070b14;
-      --bg-elev: #0f172a;
-      --bg-card: rgba(15, 23, 42, 0.78);
-      --border: rgba(148, 163, 184, 0.16);
-      --border-strong: rgba(56, 189, 248, 0.4);
-      --text: #f1f5f9;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --accent-3: #c084fc;
-      --success: #34d399;
-      --warn: #fbbf24;
-      --code-bg: #020617;
-      --shadow: 0 20px 50px -20px rgba(2, 6, 23, 0.85);
-      --radius: 16px;
+      --bg: #0a0a0b;
+      --bg-subtle: #111113;
+      --bg-elev: #161619;
+      --bg-hover: #1d1d21;
+      --border: #232328;
+      --border-strong: #3a3a42;
+      --text: #fafafa;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --accent: #f97316;
+      --accent-soft: rgba(249, 115, 22, 0.12);
+      --accent-border: rgba(249, 115, 22, 0.38);
+      --ok: #22c55e;
+      --danger: #ef4444;
+      --btn-solid-bg: #fafafa;
+      --btn-solid-fg: #0a0a0b;
+      --code-bg: #0d0d10;
+      --grid-line: rgba(255, 255, 255, 0.035);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     }
 
     [data-theme="light"] {
-      --bg: #f8fafc;
+      --bg: #fafaf9;
+      --bg-subtle: #f4f4f1;
       --bg-elev: #ffffff;
-      --bg-card: rgba(255, 255, 255, 0.92);
-      --border: rgba(15, 23, 42, 0.1);
-      --border-strong: rgba(2, 132, 199, 0.4);
-      --text: #0f172a;
-      --text-muted: #475569;
-      --accent: #0284c7;
-      --accent-2: #4f46e5;
-      --accent-3: #9333ea;
-      --success: #059669;
-      --warn: #d97706;
-      --code-bg: #0f172a;
-      --shadow: 0 18px 40px -20px rgba(15, 23, 42, 0.16);
+      --bg-hover: #efefe9;
+      --border: #e4e4df;
+      --border-strong: #c8c8c0;
+      --text: #111113;
+      --text-secondary: #4a4a52;
+      --text-muted: #73737d;
+      --accent: #d94e0f;
+      --accent-soft: rgba(217, 78, 15, 0.09);
+      --accent-border: rgba(217, 78, 15, 0.35);
+      --ok: #15803d;
+      --danger: #b91c1c;
+      --btn-solid-bg: #111113;
+      --btn-solid-fg: #fafaf9;
+      --code-bg: #111113;
+      --grid-line: rgba(17, 17, 19, 0.04);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
-      background:
-        radial-gradient(900px 450px at 15% -5%, rgba(56, 189, 248, 0.16), transparent 60%),
-        radial-gradient(800px 420px at 85% 5%, rgba(168, 85, 247, 0.14), transparent 60%),
-        var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
-      min-height: 100vh;
+      font-size: 15px;
+      overflow-x: clip;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 64px 64px;
     }
 
     a { color: inherit; text-decoration: none; }
-    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    button { font-family: inherit; }
+    code, pre { font-family: var(--font-mono); }
 
-    /* Nav */
-    header {
-      position: sticky; top: 0; z-index: 50;
-      backdrop-filter: blur(14px);
-      background: color-mix(in srgb, var(--bg) 82%, transparent);
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .wrap {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
-    .nav {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 66px; gap: 16px;
+    .topbar-inner {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
     }
     .brand {
-      display: flex; align-items: center; gap: 10px;
-      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: -0.015em;
+      min-width: 0;
+      white-space: nowrap;
     }
-    .brand img { width: 28px; height: 28px; }
-    .nav-links { display: flex; align-items: center; gap: 20px; font-size: 0.92rem; color: var(--text-muted); }
-    .nav-links a:hover { color: var(--text); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .brand-name { overflow: hidden; text-overflow: ellipsis; }
+    .brand svg { flex-shrink: 0; width: 22px; height: 22px; border-radius: 5px; }
+    .brand-ver {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+    }
+    .nav a { transition: color 0.15s ease; }
+    .nav a:hover { color: var(--text); }
 
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-      padding: 9px 16px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
-      border: 1px solid var(--border); background: var(--bg-elev); color: var(--text);
-      cursor: pointer; transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
-    .btn:hover { transform: translateY(-1px); border-color: var(--border-strong); }
-    .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #ffffff; border: none;
-    }
-    .btn-primary:hover { filter: brightness(1.08); }
-    .btn-sm { padding: 6px 11px; font-size: 0.82rem; border-radius: 8px; }
-
-    /* Hero */
-    .hero { padding: 76px 0 48px; text-align: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      padding: 6px 14px; border-radius: 999px;
-      background: var(--bg-card); border: 1px solid var(--border-strong);
-      font-size: 0.82rem; font-weight: 600; color: var(--accent);
-      margin-bottom: 22px;
-    }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); }
-    h1 {
-      font-size: clamp(2.2rem, 5vw, 3.8rem);
-      font-weight: 850; letter-spacing: -0.035em; line-height: 1.08;
-      margin-bottom: 18px;
-    }
-    .gradient-text {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2), var(--accent-3));
-      -webkit-background-clip: text; background-clip: text; color: transparent;
-    }
-    .hero p {
-      max-width: 720px; margin: 0 auto 28px;
-      font-size: 1.12rem; color: var(--text-muted);
-    }
-    .hero-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-bottom: 34px; }
-    .agent-strip {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
-    }
-    .agent-chip {
-      padding: 6px 13px; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
-      background: var(--bg-card); border: 1px solid var(--border); color: var(--text-muted);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-    }
-
-    /* Sections */
-    section { padding: 48px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 {
-      font-size: clamp(1.5rem, 3vw, 2.1rem); font-weight: 800; letter-spacing: -0.025em;
-      margin-bottom: 6px;
-    }
-    .section-head p { color: var(--text-muted); max-width: 680px; }
-
-    /* Interactive CLI Builder */
-    .builder-card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
-    }
-    .builder-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px; margin-bottom: 20px;
-    }
-    .group-label {
-      font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em;
-      color: var(--text-muted); font-weight: 700; margin-bottom: 10px; display: block;
-    }
-    .segmented { display: flex; gap: 8px; flex-wrap: wrap; }
-    .seg-btn {
-      padding: 7px 12px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-elev); color: var(--text-muted); font-weight: 600; font-size: 0.85rem;
+    .icon-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
     }
-    .seg-btn.active {
-      border-color: var(--accent); color: var(--text);
-      background: color-mix(in srgb, var(--accent) 16%, var(--bg-elev));
-    }
-    .checks { display: flex; flex-wrap: wrap; gap: 10px; }
-    .check-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 6px 11px; border-radius: 9px; border: 1px solid var(--border);
-      background: var(--bg-elev); font-size: 0.85rem; cursor: pointer; user-select: none;
-    }
-    .check-pill input { accent-color: var(--accent); }
+    .icon-btn:hover { border-color: var(--border-strong); color: var(--text); background: var(--bg-hover); }
 
-    .terminal {
-      background: var(--code-bg); color: #e2e8f0; border-radius: 12px;
-      border: 1px solid rgba(148, 163, 184, 0.22); overflow: hidden;
-    }
-    .terminal-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 10px 14px; border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-      font-size: 0.78rem; color: #94a3b8;
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots span { width: 10px; height: 10px; border-radius: 50%; background: #334155; }
-    .terminal-body {
-      display: flex; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 16px; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.9rem; overflow-x: auto;
-    }
-    .cmd-prompt { color: #38bdf8; user-select: none; margin-right: 8px; }
-    .copy-btn {
-      flex-shrink: 0; padding: 7px 12px; border-radius: 8px; border: 1px solid rgba(56, 189, 248, 0.4);
-      background: rgba(56, 189, 248, 0.14); color: #e0f2fe; font-weight: 600; font-size: 0.8rem;
+    .btn-solid {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      font-size: 13px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
       cursor: pointer;
+      transition: opacity 0.15s ease;
     }
-    .copy-btn:hover { background: rgba(56, 189, 248, 0.25); }
-    .file-preview {
-      margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px;
+    .btn-solid:hover { opacity: 0.88; }
+    .btn-lg { height: 42px; padding: 0 18px; font-size: 14px; border-radius: 7px; }
+    .btn-outline {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: 7px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-size: 14px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
-    .file-tag {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.76rem; padding: 4px 9px; border-radius: 6px;
-      background: color-mix(in srgb, var(--accent-2) 12%, var(--bg-elev));
-      border: 1px solid var(--border); color: var(--text-muted);
+    .btn-outline:hover { background: var(--bg-hover); border-color: var(--text-muted); }
+
+    /* Hero: Asymmetric 2-Column Editorial Split */
+    .hero {
+      padding: 64px 0 56px;
+      border-bottom: 1px solid var(--border);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 44px;
+      align-items: start;
+    }
+    .hero-grid > *,
+    .scaffolder > *,
+    .diff-grid > *,
+    .index-grid > * { min-width: 0; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+    .eyebrow-mark {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .hero h1 {
+      font-size: clamp(2.45rem, 4.7vw, 3.85rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.12em;
+      letter-spacing: -0.01em;
+      color: var(--accent);
+    }
+    .hero-lead {
+      font-size: 16.5px;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin-bottom: 28px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+    .quick-cmd {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      max-width: 540px;
+      padding: 10px 12px 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .quick-cmd-text {
+      min-width: 0;
+      flex: 1;
+      overflow-x: auto;
+      white-space: nowrap;
+      color: var(--text);
+    }
+    .quick-cmd-text .prompt { color: var(--accent); margin-right: 8px; user-select: none; }
+    .copy-mini {
+      flex-shrink: 0;
+      height: 28px;
+      padding: 0 10px;
+      border-radius: 5px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elev);
+      color: var(--text);
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .copy-mini:hover { border-color: var(--accent); color: var(--accent); }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-top: 22px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .hero-meta strong { color: var(--text-secondary); font-weight: 600; }
+
+    /* Right Hero: Live Interactive Workspace File Inspector */
+    .inspector {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+    }
+    .inspector-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+    .inspector-tabs {
+      display: flex;
+      overflow-x: auto;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .tab-btn {
+      padding: 9px 11px;
+      border: none;
+      border-right: 1px solid var(--border);
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.15s ease, background 0.15s ease;
+    }
+    .tab-btn:hover { color: var(--text); background: var(--bg-hover); }
+    .tab-btn.active {
+      color: var(--text);
+      background: var(--code-bg);
+      border-bottom-color: var(--accent);
+    }
+    .inspector-code {
+      background: var(--code-bg);
+      color: #e4e4e7;
+      padding: 16px 18px;
+      font-size: 12.2px;
+      line-height: 1.65;
+      overflow-x: auto;
+      min-height: 296px;
+      max-height: 315px;
+      white-space: pre;
+    }
+    .tok-h { color: #f97316; font-weight: 600; }
+    .tok-k { color: #a1a1aa; }
+    .tok-c { color: #71717a; }
+    .tok-s { color: #e4e4e7; }
+
+    /* Agent Strip */
+    .strip {
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+    }
+    .strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .strip-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+    }
+    .strip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
     }
 
-    /* Cards Grid */
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .card {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius); padding: 22px; transition: border-color 0.15s ease, transform 0.15s ease;
+    /* Section Header */
+    section.block {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--border);
     }
-    .card:hover { border-color: var(--border-strong); transform: translateY(-2px); }
-    .card-tag {
-      display: inline-block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase;
-      letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px;
+    .sec-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 36px;
     }
-    .card h3 { font-size: 1.08rem; font-weight: 750; margin-bottom: 8px; }
-    .card p { font-size: 0.92rem; color: var(--text-muted); }
-    .card-link {
-      display: inline-flex; align-items: center; gap: 6px; margin-top: 12px;
-      font-size: 0.86rem; font-weight: 600; color: var(--accent);
+    .sec-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .sec-head h2 {
+      font-size: clamp(1.65rem, 2.8vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .sec-head p {
+      color: var(--text-secondary);
+      font-size: 15px;
+      max-width: 480px;
+      justify-self: end;
     }
 
-    /* Workflow Steps */
-    .workflow {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px;
+    /* Exposed Hairline Comparison: Raw Vibe Coding vs Context Engineering */
+    .diff-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-elev);
     }
-    .step-box {
-      background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 18px; position: relative;
+    .diff-col { padding: 28px; }
+    .diff-col + .diff-col { border-left: 1px solid var(--border); background: var(--bg-subtle); }
+    .diff-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 16px;
     }
-    .step-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.75rem; font-weight: 700; color: var(--accent); margin-bottom: 6px;
+    .diff-badge.bad { color: var(--danger); border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); }
+    .diff-badge.good { color: var(--ok); border: 1px solid color-mix(in srgb, var(--ok) 35%, transparent); }
+    .diff-list { list-style: none; display: grid; gap: 12px; }
+    .diff-list li {
+      display: grid;
+      grid-template-columns: 18px 1fr;
+      gap: 10px;
+      font-size: 14px;
+      color: var(--text-secondary);
     }
-    .step-box h4 { font-size: 0.98rem; margin-bottom: 4px; }
-    .step-box p { font-size: 0.84rem; color: var(--text-muted); }
+    .diff-list strong { color: var(--text); font-weight: 600; }
+    .sym-bad { font-family: var(--font-mono); color: var(--danger); font-weight: 700; }
+    .sym-good { font-family: var(--font-mono); color: var(--ok); font-weight: 700; }
 
-    /* Table */
-    .table-wrap {
-      overflow-x: auto; background: var(--bg-card); border: 1px solid var(--border);
-      border-radius: var(--radius);
+    /* Interactive CLI Scaffolder */
+    .scaffolder {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-elev);
     }
-    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-    th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--border); }
-    th { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); }
+    .scaf-controls {
+      padding: 26px;
+      border-right: 1px solid var(--border);
+      display: grid;
+      gap: 22px;
+      align-content: start;
+    }
+    .ctrl-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: block;
+    }
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      overflow: hidden;
+      background: var(--bg-subtle);
+    }
+    .seg {
+      padding: 9px 8px;
+      border: none;
+      border-right: 1px solid var(--border);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .seg:last-child { border-right: none; }
+    .seg:hover { color: var(--text); }
+    .seg.active {
+      background: var(--btn-solid-bg);
+      color: var(--btn-solid-fg);
+      font-weight: 600;
+    }
+
+    .check-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .chk {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      font-size: 13px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+    .chk:has(input:checked) {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--text);
+    }
+    .chk input { accent-color: var(--accent); width: 14px; height: 14px; }
+
+    .scaf-output {
+      background: var(--code-bg);
+      color: #e4e4e7;
+      display: flex;
+      flex-direction: column;
+    }
+    .scaf-cmd-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #232328;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+    .scaf-cmd-text { min-width: 0; flex: 1; overflow-x: auto; white-space: nowrap; }
+    .scaf-cmd-text .prompt { color: var(--accent); margin-right: 8px; }
+    .scaf-tree {
+      padding: 18px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      line-height: 1.75;
+      color: #a1a1aa;
+      flex: 1;
+      overflow-x: auto;
+    }
+    .tree-head { color: #71717a; margin-bottom: 8px; }
+    .tree-add { color: #4ade80; margin-right: 8px; }
+    .tree-file { color: #e4e4e7; }
+    .tree-note { color: #71717a; margin-left: 8px; }
+
+    /* Workflow Architectural Matrix */
+    .wf-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+    .wf-cell {
+      padding: 22px 20px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .wf-cell:last-child { border-right: none; }
+    .wf-step {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+    }
+    .wf-cell h3 { font-size: 15px; font-weight: 600; letter-spacing: -0.015em; }
+    .wf-cell p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    .wf-artifact {
+      margin-top: auto;
+      padding-top: 10px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Hairline 2x2 Skills Matrix */
+    .matrix-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--bg-elev);
+    }
+    .matrix-cell {
+      padding: 26px;
+      border-right: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: background 0.15s ease;
+    }
+    .matrix-cell:hover { background: var(--bg-hover); }
+    .matrix-cell:nth-child(2n) { border-right: none; }
+    .matrix-cell:nth-last-child(-n+2) { border-bottom: none; }
+    .cell-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cell-title {
+      font-family: var(--font-mono);
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cell-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 2px 7px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .matrix-cell p { font-size: 14px; color: var(--text-secondary); }
+    .cell-link {
+      margin-top: 6px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .cell-link:hover { text-decoration: underline; }
+
+    /* Agents Table */
+    .data-table {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow-x: auto;
+      background: var(--bg-elev);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td {
+      padding: 14px 18px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      background: var(--bg-subtle);
+      font-weight: 600;
+    }
     tr:last-child td { border-bottom: none; }
-    code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 0.84em; padding: 2px 6px; border-radius: 6px;
-      background: color-mix(in srgb, var(--accent) 12%, transparent);
+    tbody tr:hover { background: var(--bg-hover); }
+    td code {
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text);
     }
+
+    /* Editorial Index List for Playbook Docs & Prompts */
+    .index-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+    .index-panel {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      overflow: hidden;
+    }
+    .index-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      display: flex;
+      justify-content: space-between;
+    }
+    .index-row {
+      display: grid;
+      grid-template-columns: 36px 1fr auto;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s ease;
+    }
+    .index-row:last-child { border-bottom: none; }
+    .index-row:hover { background: var(--bg-hover); }
+    .index-num {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .index-row strong { display: block; font-size: 14px; font-weight: 600; color: var(--text); }
+    .index-row span { font-size: 13px; color: var(--text-secondary); }
+    .index-arrow {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .index-row:hover .index-arrow { color: var(--accent); }
 
     /* Footer */
     footer {
-      border-top: 1px solid var(--border); padding: 40px 0 54px; margin-top: 32px;
-      text-align: center; color: var(--text-muted); font-size: 0.9rem;
+      padding: 56px 0 64px;
     }
-    .footer-cta {
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.14), rgba(168, 85, 247, 0.14));
-      border: 1px solid var(--border-strong); border-radius: var(--radius);
-      padding: 32px 24px; margin-bottom: 30px;
+    .footer-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 24px;
+      padding: 32px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-elev);
+      margin-bottom: 28px;
     }
-    .footer-cta h3 { font-size: 1.45rem; color: var(--text); margin-bottom: 8px; }
-    .footer-cta p { max-width: 580px; margin: 0 auto 18px; }
+    .footer-box h3 {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+    .footer-box p { color: var(--text-secondary); font-size: 14.5px; max-width: 520px; }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .footer-bottom a:hover { color: var(--text); }
 
-    @media (max-width: 760px) {
-      .nav-links { display: none; }
-      .hero { padding-top: 48px; }
+    @media (max-width: 960px) {
+      .hero-grid, .sec-head, .diff-grid, .scaffolder, .index-grid { grid-template-columns: 1fr; }
+      .sec-head p { justify-self: start; }
+      .diff-col + .diff-col { border-left: none; border-top: 1px solid var(--border); }
+      .scaf-controls { border-right: none; border-bottom: 1px solid var(--border); }
+      .wf-row { grid-template-columns: 1fr; }
+      .wf-cell { border-right: none; border-bottom: 1px solid var(--border); }
+      .wf-cell:last-child { border-bottom: none; }
+      .matrix-2 { grid-template-columns: 1fr; }
+      .matrix-cell { border-right: none; }
+      .matrix-cell:nth-last-child(2) { border-bottom: 1px solid var(--border); }
+    }
+    @media (max-width: 720px) {
+      .wrap { padding: 0 16px; }
+      .nav, .brand-ver { display: none; }
+      .brand { font-size: 13px; }
+      .hero { padding: 36px 0 40px; }
+      section.block { padding: 48px 0; }
+      .diff-col, .scaf-controls, .matrix-cell, .footer-box { padding: 20px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <header class="topbar">
+    <div class="wrap topbar-inner">
       <a class="brand" href="#">
-        <img src="./favicon.svg" alt="Logo" />
-        <span>Vibe Coding for Everyone</span>
+        <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#0A0A0B"/>
+          <rect x="2" y="2" width="60" height="60" rx="12" stroke="#3A3A42" stroke-width="3"/>
+          <path d="M18 22L29 32L18 42" stroke="#FAFAFA" stroke-width="5" stroke-linecap="square" stroke-linejoin="miter"/>
+          <path d="M33 42H46" stroke="#F97316" stroke-width="5" stroke-linecap="square"/>
+        </svg>
+        <span class="brand-name">vibe-coding</span>
+        <span class="brand-ver">v2.0</span>
       </a>
-      <nav class="nav-links">
-        <a href="#cli" data-i18n="nav_cli">CLI Builder</a>
-        <a href="#workflow" data-i18n="nav_workflow">Workflow</a>
-        <a href="#skills" data-i18n="nav_skills">Skills &amp; Prompts</a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#cli" data-i18n="nav_cli">Scaffolder</a>
+        <a href="#workflow" data-i18n="nav_wf">Workflow</a>
+        <a href="#skills" data-i18n="nav_skills">Skills</a>
         <a href="#agents" data-i18n="nav_agents">Agents</a>
-        <a href="#docs" data-i18n="nav_docs">Playbook</a>
+        <a href="#playbook" data-i18n="nav_docs">Playbook</a>
       </nav>
-      <div class="nav-actions">
-        <button id="langToggle" class="btn btn-sm" type="button" title="Switch language">EN / VI</button>
-        <button id="themeToggle" class="btn btn-sm" type="button" title="Toggle theme">☀️ / 🌙</button>
-        <a class="btn btn-primary btn-sm" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer">
-          ⭐ Star on GitHub
+
+      <div class="controls">
+        <button id="langToggle" class="icon-btn" type="button" aria-label="Switch language">EN</button>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle color theme">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+        <a class="btn-solid" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 .5C5.73.5.75 5.62.75 12c0 5.1 3.29 9.42 7.86 10.95.58.11.79-.25.79-.56v-2.02c-3.2.71-3.87-1.58-3.87-1.58-.52-1.36-1.28-1.72-1.28-1.72-1.05-.73.08-.72.08-.72 1.16.08 1.77 1.22 1.77 1.22 1.03 1.81 2.7 1.29 3.36.99.1-.76.4-1.29.73-1.59-2.55-.3-5.23-1.31-5.23-5.82 0-1.29.45-2.34 1.19-3.17-.12-.3-.52-1.51.11-3.14 0 0 .97-.32 3.18 1.21a10.8 10.8 0 0 1 5.79 0c2.21-1.53 3.18-1.21 3.18-1.21.63 1.63.23 2.84.11 3.14.74.83 1.19 1.88 1.19 3.17 0 4.52-2.69 5.52-5.25 5.81.41.37.78 1.09.78 2.2v3.26c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.25 12C23.25 5.62 18.27.5 12 .5z"/>
+          </svg>
+          <span>Star</span>
         </a>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
+    <!-- Hero -->
     <section class="hero">
-      <div class="pill">
-        <span class="dot"></span>
-        <span data-i18n="hero_pill">v2.0 • Zero-Dependency CLI • AGENTS.md • SKILL.md • MCP</span>
-      </div>
-      <h1>
-        <span data-i18n="hero_h1_a">Stop Chatting with AI.</span><br />
-        <span class="gradient-text" data-i18n="hero_h1_b">Ship Production Software.</span>
-      </h1>
-      <p data-i18n="hero_desc">
-        The open-source Context Engineering &amp; Spec-Driven Development toolkit for beginners and seasoned coders. Scaffold clean rules, specs, memory bank, and portable AI agent skills in 30 seconds.
-      </p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#cli" data-i18n="hero_cta_1">⚡ Build Your CLI Command</a>
-        <a class="btn" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer" data-i18n="hero_cta_2">View Repository on GitHub →</a>
-      </div>
-      <div class="agent-strip">
-        <span class="agent-chip">Claude Code</span>
-        <span class="agent-chip">Codex CLI</span>
-        <span class="agent-chip">Cursor</span>
-        <span class="agent-chip">Gemini CLI</span>
-        <span class="agent-chip">OpenCode</span>
-        <span class="agent-chip">MCP Servers</span>
+      <div class="wrap hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-mark"></span>
+            <span data-i18n="hero_eyebrow">Open-source toolkit · Context Engineering &amp; SDD</span>
+          </div>
+          <h1>
+            <span data-i18n="hero_h1_a">Stop chatting with AI.</span><br />
+            <span data-i18n="hero_h1_b">Ship</span> <em data-i18n="hero_h1_em">structured</em> <span data-i18n="hero_h1_c">software.</span>
+          </h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            A zero-dependency CLI and engineering playbook that turns any repository into an AI-ready workspace—complete with AGENTS.md, Spec-Driven Development, Memory Bank, and portable SKILL.md workflows.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-solid btn-lg" href="#cli" data-i18n="hero_cta_1">Configure Scaffolder</a>
+            <a class="btn-outline" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer" data-i18n="hero_cta_2">
+              Browse on GitHub ↗
+            </a>
+          </div>
+
+          <div class="quick-cmd">
+            <div class="quick-cmd-text">
+              <span class="prompt">$</span><span id="heroCmd">npx github:JunnDung/vibe-coding-for-everyone init --yes</span>
+            </div>
+            <button type="button" class="copy-mini" id="copyHero">Copy</button>
+          </div>
+
+          <div class="hero-meta">
+            <span><strong>0</strong> dependencies</span>
+            <span><strong>5+</strong> coding agents</span>
+            <span><strong>MIT</strong> license</span>
+            <span><strong>EN / VI</strong> docs</span>
+          </div>
+        </div>
+
+        <!-- Live File Inspector -->
+        <div class="inspector" aria-label="Workspace file preview">
+          <div class="inspector-head">
+            <span>your-project/</span>
+            <span data-i18n="insp_badge">Actual scaffolded files</span>
+          </div>
+          <div class="inspector-tabs" role="tablist">
+            <button type="button" class="tab-btn active" role="tab" data-file="agents">AGENTS.md</button>
+            <button type="button" class="tab-btn" role="tab" data-file="spec">feature-spec.md</button>
+            <button type="button" class="tab-btn" role="tab" data-file="skill">safe-debug</button>
+            <button type="button" class="tab-btn" role="tab" data-file="cursor">.cursor/rules</button>
+          </div>
+          <pre class="inspector-code" id="inspectorCode"></pre>
+        </div>
       </div>
     </section>
 
-    <section id="cli">
-      <div class="section-head">
-        <h2 data-i18n="cli_title">⚡ Interactive 30-Second Workspace Scaffolder</h2>
-        <p data-i18n="cli_desc">Pick your preset and tools below — copy one zero-dependency command to scaffold your AI-ready repository without overwriting existing files.</p>
+    <!-- Compatible Agents Strip -->
+    <div class="strip">
+      <div class="wrap strip-inner">
+        <span class="strip-label" data-i18n="strip_label">Works with open standards across</span>
+        <div class="strip-list">
+          <span>Claude Code</span>
+          <span>Codex CLI</span>
+          <span>Cursor</span>
+          <span>Gemini CLI</span>
+          <span>OpenCode</span>
+          <span>Model Context Protocol</span>
+        </div>
       </div>
+    </div>
 
-      <div class="builder-card">
-        <div class="builder-grid">
+    <!-- Section 01: Why Context Engineering -->
+    <section class="block">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <span class="group-label" data-i18n="lbl_preset">1. Preset</span>
-            <div class="segmented" id="presetGroup">
-              <button type="button" class="seg-btn active" data-preset="starter">Starter</button>
-              <button type="button" class="seg-btn" data-preset="full">Full</button>
-              <button type="button" class="seg-btn" data-preset="minimal">Minimal</button>
+            <span class="sec-num">01 / PROBLEM &amp; SHIFT</span>
+            <h2 data-i18n="s1_title">Cure the "Vibe Hangover" before line 2,000.</h2>
+          </div>
+          <p data-i18n="s1_desc">Unstructured chat works for throwaway prototypes. Production software requires version-controlled context, explicit boundaries, and verifiable commits.</p>
+        </div>
+
+        <div class="diff-grid">
+          <div class="diff-col">
+            <span class="diff-badge bad" data-i18n="diff_bad">Raw Vibe Coding</span>
+            <ul class="diff-list">
+              <li><span class="sym-bad">-</span><div><strong data-i18n="b1_t">Ephemeral chat history:</strong> <span data-i18n="b1_d">Agent forgets architectural choices after 50 turns and rewrites working modules.</span></div></li>
+              <li><span class="sym-bad">-</span><div><strong data-i18n="b2_t">Massive unreviewed diffs:</strong> <span data-i18n="b2_d">One prompt touches 14 files, silently breaking edge cases and auth checks.</span></div></li>
+              <li><span class="sym-bad">-</span><div><strong data-i18n="b3_t">Guess-and-patch debug loops:</strong> <span data-i18n="b3_d">Fixing one error spawns two more because root cause was never isolated.</span></div></li>
+              <li><span class="sym-bad">-</span><div><strong data-i18n="b4_t">Single-tool lock-in:</strong> <span data-i18n="b4_d">Instructions scattered across chat logs can't move between Cursor, Claude, or Codex.</span></div></li>
+            </ul>
+          </div>
+          <div class="diff-col">
+            <span class="diff-badge good" data-i18n="diff_good">Context Engineering + SDD</span>
+            <ul class="diff-list">
+              <li><span class="sym-good">+</span><div><strong data-i18n="g1_t">Lean versioned context:</strong> <span data-i18n="g1_d">AGENTS.md (&lt;150 lines) + memory-bank/ restores full project state in seconds after /clear.</span></div></li>
+              <li><span class="sym-good">+</span><div><strong data-i18n="g2_t">Spec before code:</strong> <span data-i18n="g2_d">EARS requirements + strict Out of Scope lists prevent over-engineering and drift.</span></div></li>
+              <li><span class="sym-good">+</span><div><strong data-i18n="g3_t">Atomic verified commits:</strong> <span data-i18n="g3_d">One small task → happy-path + edge-case tests → green build → git commit.</span></div></li>
+              <li><span class="sym-good">+</span><div><strong data-i18n="g4_t">Portable open standards:</strong> <span data-i18n="g4_d">AGENTS.md, SKILL.md, and MCP work identically across every modern agent.</span></div></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02: Interactive CLI Scaffolder -->
+    <section id="cli" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">02 / INTERACTIVE CLI</span>
+            <h2 data-i18n="s2_title">Scaffold your workspace in 30 seconds.</h2>
+          </div>
+          <p data-i18n="s2_desc">Zero external packages. Runs directly via Node 18+ npx and never overwrites your existing files unless you explicitly pass --force.</p>
+        </div>
+
+        <div class="scaffolder">
+          <div class="scaf-controls">
+            <div>
+              <span class="ctrl-label" data-i18n="lbl_preset">Preset</span>
+              <div class="seg-group" id="presetGroup">
+                <button type="button" class="seg active" data-preset="starter">Starter</button>
+                <button type="button" class="seg" data-preset="full">Full</button>
+                <button type="button" class="seg" data-preset="minimal">Minimal</button>
+              </div>
+            </div>
+
+            <div>
+              <span class="ctrl-label" data-i18n="lbl_agents">Target Agents</span>
+              <div class="check-grid" id="agentChecks">
+                <label class="chk"><input type="checkbox" value="claude" checked /> Claude Code</label>
+                <label class="chk"><input type="checkbox" value="codex" checked /> Codex CLI</label>
+                <label class="chk"><input type="checkbox" value="cursor" checked /> Cursor</label>
+                <label class="chk"><input type="checkbox" value="gemini" /> Gemini CLI</label>
+                <label class="chk"><input type="checkbox" value="opencode" checked /> OpenCode</label>
+              </div>
+            </div>
+
+            <div>
+              <span class="ctrl-label" data-i18n="lbl_opts">Flags</span>
+              <div class="check-grid">
+                <label class="chk"><input type="checkbox" id="optMcp" /> .mcp.json starter</label>
+                <label class="chk"><input type="checkbox" id="optDryRun" /> --dry-run preview</label>
+              </div>
             </div>
           </div>
 
-          <div>
-            <span class="group-label" data-i18n="lbl_agents">2. AI Agents</span>
-            <div class="checks" id="agentChecks">
-              <label class="check-pill"><input type="checkbox" value="claude" checked /> Claude Code</label>
-              <label class="check-pill"><input type="checkbox" value="codex" checked /> Codex CLI</label>
-              <label class="check-pill"><input type="checkbox" value="cursor" checked /> Cursor</label>
-              <label class="check-pill"><input type="checkbox" value="gemini" /> Gemini CLI</label>
-              <label class="check-pill"><input type="checkbox" value="opencode" checked /> OpenCode</label>
+          <div class="scaf-output">
+            <div class="scaf-cmd-bar">
+              <div class="scaf-cmd-text">
+                <span class="prompt">$</span><span id="cliOutput">npx github:JunnDung/vibe-coding-for-everyone init --yes</span>
+              </div>
+              <button type="button" class="copy-mini" id="copyCmd">Copy</button>
             </div>
+            <div class="scaf-tree" id="filePreview"></div>
           </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- Section 03: Workflow -->
+    <section id="workflow" class="block">
+      <div class="wrap">
+        <div class="sec-head">
           <div>
-            <span class="group-label" data-i18n="lbl_options">3. Options</span>
-            <div class="checks">
-              <label class="check-pill"><input type="checkbox" id="optMcp" /> .mcp.json</label>
-              <label class="check-pill"><input type="checkbox" id="optDryRun" /> --dry-run</label>
+            <span class="sec-num">03 / EXECUTION LOOP</span>
+            <h2 data-i18n="s3_title">Five disciplined stages from idea to ship.</h2>
+          </div>
+          <p data-i18n="s3_desc">Each stage produces a concrete Markdown artifact or verified commit—zero hand-waving, zero lost context.</p>
+        </div>
+
+        <div class="wf-row">
+          <div class="wf-cell">
+            <span class="wf-step">STEP 01</span>
+            <h3 data-i18n="w1_t">Specify</h3>
+            <p data-i18n="w1_d">Write EARS requirements and a strict Out of Scope list before touching code.</p>
+            <div class="wf-artifact">specs/feature-spec.md</div>
+          </div>
+          <div class="wf-cell">
+            <span class="wf-step">STEP 02</span>
+            <h3 data-i18n="w2_t">Plan</h3>
+            <p data-i18n="w2_d">Review exact files to create/edit, data contracts, security checks, and test plan.</p>
+            <div class="wf-artifact">specs/plan.md</div>
+          </div>
+          <div class="wf-cell">
+            <span class="wf-step">STEP 03</span>
+            <h3 data-i18n="w3_t">Atomic Build</h3>
+            <p data-i18n="w3_d">Execute one small task at a time with happy-path and edge-case tests.</p>
+            <div class="wf-artifact">specs/tasks.md</div>
+          </div>
+          <div class="wf-cell">
+            <span class="wf-step">STEP 04</span>
+            <h3 data-i18n="w4_t">Verify &amp; Save</h3>
+            <p data-i18n="w4_d">Run lint, tests, and build. Commit immediately as your Git save point.</p>
+            <div class="wf-artifact">git commit · /clear</div>
+          </div>
+          <div class="wf-cell">
+            <span class="wf-step">STEP 05</span>
+            <h3 data-i18n="w5_t">Audit &amp; Ship</h3>
+            <p data-i18n="w5_d">Run OWASP Web + LLM audit, verify preview deployment, and release cleanly.</p>
+            <div class="wf-artifact">pre-ship-security-audit</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 04: Portable Skills -->
+    <section id="skills" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">04 / PORTABLE SKILLS</span>
+            <h2 data-i18n="s4_title">Four battle-tested SKILL.md workflows.</h2>
+          </div>
+          <p data-i18n="s4_desc">Progressive YAML frontmatter loading keeps your context window light until a skill is actually needed.</p>
+        </div>
+
+        <div class="matrix-2">
+          <div class="matrix-cell">
+            <div class="cell-top">
+              <span class="cell-title">spec-driven-feature</span>
+              <span class="cell-tag">SKILL.md</span>
             </div>
+            <p data-i18n="sk1">Enforces Constitution → EARS Spec → Technical Plan → Atomic Build → Verification for every multi-file feature.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/spec-driven-feature/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
+          </div>
+          <div class="matrix-cell">
+            <div class="cell-top">
+              <span class="cell-title">safe-debug</span>
+              <span class="cell-tag">SKILL.md</span>
+            </div>
+            <p data-i18n="sk2">Reproduce locally first, rank root-cause hypotheses with file:line evidence, write a regression test, then patch cleanly.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/safe-debug/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
+          </div>
+          <div class="matrix-cell">
+            <div class="cell-top">
+              <span class="cell-title">pre-ship-security-audit</span>
+              <span class="cell-tag">SKILL.md</span>
+            </div>
+            <p data-i18n="sk3">Audits secrets, server-side auth/IDOR, SQLi/XSS, dependencies, and OWASP LLM/Agentic AI risks before every deploy.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/pre-ship-security-audit/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
+          </div>
+          <div class="matrix-cell">
+            <div class="cell-top">
+              <span class="cell-title">memory-bank-sync</span>
+              <span class="cell-tag">SKILL.md</span>
+            </div>
+            <p data-i18n="sk4">Restores state in 5 bullets after /clear and keeps progress.md and architectural ADRs crisp at session end.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/memory-bank-sync/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
           </div>
         </div>
+      </div>
+    </section>
 
-        <div class="terminal">
-          <div class="terminal-bar">
-            <div class="dots"><span></span><span></span><span></span></div>
-            <span>Terminal (Node.js 18+ · Zero Dependencies)</span>
+    <!-- Section 05: Agents Matrix -->
+    <section id="agents" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">05 / AGENT MATRIX</span>
+            <h2 data-i18n="s5_title">Configure once. Switch agents freely.</h2>
           </div>
-          <div class="terminal-body">
-            <div><span class="cmd-prompt">$</span><span id="cliOutput">npx github:JunnDung/vibe-coding-for-everyone init --yes</span></div>
-            <button type="button" class="copy-btn" id="copyCmd">Copy</button>
+          <p data-i18n="s5_desc">No single-vendor lock-in. Every template maps cleanly to the native instruction file of your favorite tool.</p>
+        </div>
+
+        <div class="data-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Agent</th>
+                <th data-i18n="th_type">Environment</th>
+                <th data-i18n="th_strength">Primary Strength</th>
+                <th data-i18n="th_files">Context Entry</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Cursor</strong></td>
+                <td>AI-Native IDE</td>
+                <td data-i18n="ag1">Visual inline diffs, multi-model switching, Plan &amp; Agent modes</td>
+                <td><code>AGENTS.md</code> <code>.cursor/rules/*.mdc</code></td>
+              </tr>
+              <tr>
+                <td><strong>Claude Code</strong></td>
+                <td>Terminal CLI / IDE</td>
+                <td data-i18n="ag2">Deep multi-file reasoning, complex refactors, hooks &amp; subagents</td>
+                <td><code>CLAUDE.md</code> <code>AGENTS.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Codex CLI</strong></td>
+                <td>Terminal CLI / Cloud</td>
+                <td data-i18n="ag3">Fast sandboxed runs, GitHub-native PR &amp; issue automation</td>
+                <td><code>AGENTS.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Gemini CLI</strong></td>
+                <td>Open-Source CLI</td>
+                <td data-i18n="ag4">Generous free personal quota, massive repository context ingestion</td>
+                <td><code>GEMINI.md</code> <code>AGENTS.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>OpenCode</strong></td>
+                <td>Open-Source CLI</td>
+                <td data-i18n="ag5">Multi-model BYOK &amp; local weights, complete provider independence</td>
+                <td><code>AGENTS.md</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 06: Playbook & Prompts Index -->
+    <section id="playbook" class="block">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="sec-num">06 / DOCUMENTATION</span>
+            <h2 data-i18n="s6_title">Modular engineering manual &amp; prompts.</h2>
           </div>
+          <p data-i18n="s6_desc">Clean, scannable reference docs and copy-paste prompts organized by delivery stage.</p>
         </div>
 
-        <div class="file-preview" id="filePreview"></div>
-      </div>
-    </section>
+        <div class="index-grid">
+          <div class="index-panel">
+            <div class="index-head">
+              <span>docs/</span>
+              <span>5 guides</span>
+            </div>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/01-agents-setup.md" target="_blank" rel="noreferrer">
+              <span class="index-num">01</span>
+              <div><strong data-i18n="d1_t">AI Agents &amp; Environment Setup</strong><span data-i18n="d1_d">Install commands, comparison, and starter stacks</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/02-context-engineering-and-sdd.md" target="_blank" rel="noreferrer">
+              <span class="index-num">02</span>
+              <div><strong data-i18n="d2_t">Context Engineering &amp; SDD</strong><span data-i18n="d2_d">4-layer context setup, EARS specs, and context hygiene</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/03-skills-mcp-hooks.md" target="_blank" rel="noreferrer">
+              <span class="index-num">03</span>
+              <div><strong data-i18n="d3_t">Skills, MCP, Hooks &amp; Subagents</strong><span data-i18n="d3_d">Top 6 MCP servers (Context7, Playwright, GitHub, Supabase)</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/04-security-and-deploy.md" target="_blank" rel="noreferrer">
+              <span class="index-num">04</span>
+              <div><strong data-i18n="d4_t">7 Pitfalls, Security &amp; Deployment</strong><span data-i18n="d4_d">OWASP Web + LLM checklist, secret rotation, Vercel/Cloudflare</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/05-ecosystem-resources.md" target="_blank" rel="noreferrer">
+              <span class="index-num">05</span>
+              <div><strong data-i18n="d5_t">Ecosystem &amp; Troubleshooting</strong><span data-i18n="d5_d">Curated open-source repos, tools, and common fixes</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+          </div>
 
-    <section id="workflow">
-      <div class="section-head">
-        <h2 data-i18n="wf_title">🔄 From "Vibe Hangover" to Agentic Engineering</h2>
-        <p data-i18n="wf_desc">Keep diffs small, specs crystal clear, and Git commits frequent so your AI agent stays accurate even at 50,000+ lines of code.</p>
-      </div>
-      <div class="workflow">
-        <div class="step-box">
-          <div class="step-num">01 / SPECIFY</div>
-          <h4 data-i18n="wf_1_t">EARS Feature Spec</h4>
-          <p data-i18n="wf_1_d">Define crisp requirements + strict Out of Scope in <code>specs/feature-spec.md</code>.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">02 / PLAN</div>
-          <h4 data-i18n="wf_2_t">Technical Design</h4>
-          <p data-i18n="wf_2_d">Approve exact files, API contracts, security checks, and test strategy first.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">03 / BUILD</div>
-          <h4 data-i18n="wf_3_t">Atomic Tasks</h4>
-          <p data-i18n="wf_3_d">Execute one small task at a time with happy-path &amp; edge-case tests.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">04 / VERIFY</div>
-          <h4 data-i18n="wf_4_t">Test &amp; Save Game</h4>
-          <p data-i18n="wf_4_d">Run lint, test, build, then commit immediately. Revert cleanly if needed.</p>
-        </div>
-        <div class="step-box">
-          <div class="step-num">05 / SHIP</div>
-          <h4 data-i18n="wf_5_t">Security &amp; Deploy</h4>
-          <p data-i18n="wf_5_d">Run OWASP Web + LLM audit, verify preview URL, and ship confidently.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="skills">
-      <div class="section-head">
-        <h2 data-i18n="skills_title">🧩 Portable Agent Skills (SKILL.md) &amp; Prompt Packs</h2>
-        <p data-i18n="skills_desc">Write once, run anywhere. Every skill uses progressive YAML frontmatter loading so your context window stays lean.</p>
-      </div>
-      <div class="grid-2">
-        <div class="card">
-          <span class="card-tag">SKILL.md</span>
-          <h3>spec-driven-feature</h3>
-          <p data-i18n="sk_1">Guides any agent through Constitution → EARS Spec → Technical Plan → Atomic Build → Verification.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/spec-driven-feature/SKILL.md" target="_blank" rel="noreferrer">View SKILL.md →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">SKILL.md</span>
-          <h3>safe-debug</h3>
-          <p data-i18n="sk_2">Stops blind AI guesswork loops: reproduce first, isolate root cause, add a regression test, then apply a minimal fix.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/safe-debug/SKILL.md" target="_blank" rel="noreferrer">View SKILL.md →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">SKILL.md</span>
-          <h3>pre-ship-security-audit</h3>
-          <p data-i18n="sk_3">Audits secrets, auth/IDOR, SQLi/XSS, dependencies, and OWASP LLM/Agentic AI risks with severity-ranked file:line fixes.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/pre-ship-security-audit/SKILL.md" target="_blank" rel="noreferrer">View SKILL.md →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">SKILL.md</span>
-          <h3>memory-bank-sync</h3>
-          <p data-i18n="sk_4">Instant session recovery after <code>/clear</code> and concise progress + ADR syncing at the end of every coding session.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/memory-bank-sync/SKILL.md" target="_blank" rel="noreferrer">View SKILL.md →</a>
-        </div>
-      </div>
-    </section>
-
-    <section id="agents">
-      <div class="section-head">
-        <h2 data-i18n="agents_title">🤖 Works Across Every Modern AI Coding Agent</h2>
-        <p data-i18n="agents_desc">No vendor lock-in. Pick the agent that fits your workflow and budget — all templates share the same open standards.</p>
-      </div>
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Agent</th>
-              <th data-i18n="th_style">Interface</th>
-              <th data-i18n="th_best">Best For</th>
-              <th data-i18n="th_ctx">Context File</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Cursor</strong></td>
-              <td>AI-Native IDE</td>
-              <td data-i18n="ag_cursor">Visual diffs, beginners, multi-model freedom, Plan/Agent modes</td>
-              <td><code>AGENTS.md</code> + <code>.cursor/rules/*.mdc</code></td>
-            </tr>
-            <tr>
-              <td><strong>Claude Code</strong></td>
-              <td>Terminal CLI / IDE</td>
-              <td data-i18n="ag_claude">Deep multi-file reasoning, complex refactors, subagents, hooks</td>
-              <td><code>CLAUDE.md</code> + <code>AGENTS.md</code></td>
-            </tr>
-            <tr>
-              <td><strong>Codex CLI</strong></td>
-              <td>Terminal CLI / Cloud</td>
-              <td data-i18n="ag_codex">Fast sandboxed execution, GitHub-native PR workflows</td>
-              <td><code>AGENTS.md</code></td>
-            </tr>
-            <tr>
-              <td><strong>Gemini CLI</strong></td>
-              <td>Open-Source CLI</td>
-              <td data-i18n="ag_gemini">Generous free personal quota, massive context ingestion</td>
-              <td><code>GEMINI.md</code> + <code>AGENTS.md</code></td>
-            </tr>
-            <tr>
-              <td><strong>OpenCode</strong></td>
-              <td>Open-Source CLI</td>
-              <td data-i18n="ag_opencode">Multi-model BYOK &amp; local models, zero vendor lock-in</td>
-              <td><code>AGENTS.md</code></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <section id="docs">
-      <div class="section-head">
-        <h2 data-i18n="docs_title">📚 Deep-Dive Engineering Playbook</h2>
-        <p data-i18n="docs_desc">Focused, modular guides instead of an unreadable wall of text. Jump straight to what you need.</p>
-      </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="card-tag">Guide 01</span>
-          <h3 data-i18n="d1_t">AI Agents &amp; Setup</h3>
-          <p data-i18n="d1_d">Agent comparison, install commands, and AI-friendly starter tech stacks.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/01-agents-setup.md" target="_blank" rel="noreferrer">Read Guide →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">Guide 02</span>
-          <h3 data-i18n="d2_t">Context Engineering &amp; SDD</h3>
-          <p data-i18n="d2_d">4-layer context setup, EARS specs, Memory Bank, and preventing context rot.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/02-context-engineering-and-sdd.md" target="_blank" rel="noreferrer">Read Guide →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">Guide 03</span>
-          <h3 data-i18n="d3_t">Skills, MCP, Hooks &amp; Subagents</h3>
-          <p data-i18n="d3_d">Top 6 MCP servers (Context7, Playwright, GitHub, Supabase), hooks, and worktrees.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/03-skills-mcp-hooks.md" target="_blank" rel="noreferrer">Read Guide →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">Guide 04</span>
-          <h3 data-i18n="d4_t">Security &amp; Deployment</h3>
-          <p data-i18n="d4_d">7 vibe coding pitfalls, OWASP Web + LLM checklist, secret leak runbook, Vercel/Cloudflare deploys.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/04-security-and-deploy.md" target="_blank" rel="noreferrer">Read Guide →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">Guide 05</span>
-          <h3 data-i18n="d5_t">Ecosystem &amp; Troubleshooting</h3>
-          <p data-i18n="d5_d">Curated open-source repos, companion tools, and fast fixes when stuck.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/05-ecosystem-resources.md" target="_blank" rel="noreferrer">Read Guide →</a>
-        </div>
-        <div class="card">
-          <span class="card-tag">Prompts 01–06</span>
-          <h3 data-i18n="d6_t">Copy-Paste Prompt Library</h3>
-          <p data-i18n="d6_d">6 curated prompt packs from Day-0 PRD to Staff-level PR review and deployment.</p>
-          <a class="card-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/tree/main/prompts" target="_blank" rel="noreferrer">Browse Prompts →</a>
+          <div class="index-panel">
+            <div class="index-head">
+              <span>prompts/</span>
+              <span>6 packs</span>
+            </div>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/01-idea-to-prd.md" target="_blank" rel="noreferrer">
+              <span class="index-num">01</span>
+              <div><strong data-i18n="p1_t">Idea to PRD &amp; Tech Stack</strong><span data-i18n="p1_d">Scope an MVP ruthlessly and pick the simplest stack</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/02-spec-and-plan.md" target="_blank" rel="noreferrer">
+              <span class="index-num">02</span>
+              <div><strong data-i18n="p2_t">Spec-Driven Feature &amp; Plan</strong><span data-i18n="p2_d">EARS specification, file map, and atomic task list</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/03-step-by-step-build.md" target="_blank" rel="noreferrer">
+              <span class="index-num">03</span>
+              <div><strong data-i18n="p3_t">Atomic Build &amp; Context Sync</strong><span data-i18n="p3_d">Execute 1 task cleanly, resume after /clear, update memory</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/04-debug-and-refactor.md" target="_blank" rel="noreferrer">
+              <span class="index-num">04</span>
+              <div><strong data-i18n="p4_t">Safe Debug, Refactor &amp; Review</strong><span data-i18n="p4_d">Explain root cause first, behavior-preserving refactor</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/05-security-and-deploy.md" target="_blank" rel="noreferrer">
+              <span class="index-num">05</span>
+              <div><strong data-i18n="p5_t">Security Audit &amp; Deploy Runbook</strong><span data-i18n="p5_d">Pre-ship OWASP audit and production verification steps</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/06-git-and-pr.md" target="_blank" rel="noreferrer">
+              <span class="index-num">06</span>
+              <div><strong data-i18n="p6_t">Git Commits &amp; PR Descriptions</strong><span data-i18n="p6_d">Conventional Commits and high-signal pull requests</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
   <footer>
-    <div class="container">
-      <div class="footer-cta">
-        <h3 data-i18n="cta_h">Built for builders shipping real software with AI</h3>
-        <p data-i18n="cta_p">If this toolkit saved you hours of debugging or improved your workflow, drop a ⭐ on GitHub or open a PR to add your favorite skill!</p>
-        <div class="hero-cta" style="margin-bottom:0">
-          <a class="btn btn-primary" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer">⭐ Star on GitHub</a>
-          <a class="btn" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/Translations/README-vi.md" target="_blank" rel="noreferrer">🇻🇳 Bản Tiếng Việt</a>
+    <div class="wrap">
+      <div class="footer-box">
+        <div>
+          <h3 data-i18n="ft_h">Open-source, community-maintained, zero lock-in.</h3>
+          <p data-i18n="ft_p">Star the repository if it improved your AI coding workflow—or open a pull request to share your favorite SKILL.md or prompt.</p>
+        </div>
+        <div class="hero-actions" style="margin-bottom:0">
+          <a class="btn-solid btn-lg" href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer">Star on GitHub</a>
+          <a class="btn-outline" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/Translations/README-vi.md" target="_blank" rel="noreferrer">README Tiếng Việt</a>
         </div>
       </div>
-      <p>MIT License · <a href="https://github.com/JunnDung/vibe-coding-for-everyone" target="_blank" rel="noreferrer">JunnDung/vibe-coding-for-everyone</a></p>
+      <div class="footer-bottom">
+        <span>MIT License · JunnDung/vibe-coding-for-everyone</span>
+        <span>
+          <a href="https://github.com/JunnDung/vibe-coding-for-everyone/releases" target="_blank" rel="noreferrer">Releases</a> ·
+          <a href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/CONTRIBUTING.md" target="_blank" rel="noreferrer">Contributing</a> ·
+          <a href="https://github.com/JunnDung/vibe-coding-for-everyone/issues" target="_blank" rel="noreferrer">Issues</a>
+        </span>
+      </div>
     </div>
   </footer>
 
   <script>
+    const snippets = {
+      agents: `<span class="tok-h"># AGENTS.md — Project Constitution</span>
+<span class="tok-c"># Universal instructions (&lt;150 lines) for every coding agent</span>
+
+<span class="tok-h">## Essential Commands</span>
+npm run dev      <span class="tok-c"># Local dev server</span>
+npm run test     <span class="tok-c"># Automated test suite</span>
+npm run lint     <span class="tok-c"># Linter &amp; typecheck</span>
+npm run build    <span class="tok-c"># Verify production build</span>
+
+<span class="tok-h">## Non-Negotiable Guardrails</span>
+1. Plan before editing: read specs/ &amp; memory-bank/ first.
+2. Small, atomic diffs: strictly 1 task inside In Scope.
+3. Verify every change: run tests &amp; build before finishing.
+4. Security by default: validate server-side, zero secrets.`,
+      spec: `<span class="tok-h"># Feature Spec: User Auth</span>
+<span class="tok-k">Status:</span> Approved  |  <span class="tok-k">Format:</span> EARS
+
+<span class="tok-h">## Functional Requirements</span>
+- <span class="tok-h">WHEN</span> a user submits a valid email/password,
+  <span class="tok-h">THE SYSTEM SHALL</span> issue an HttpOnly session cookie.
+- <span class="tok-h">IF</span> credentials fail 5 times within 15 minutes,
+  <span class="tok-h">THEN THE SYSTEM SHALL</span> return HTTP 429 rate-limit error.
+
+<span class="tok-h">## Scope Boundaries</span>
+[x] In Scope: Email login, logout, session guard
+[-] Out of Scope: OAuth providers, 2FA (deferred to v2)`,
+      skill: `<span class="tok-c">---</span>
+<span class="tok-k">name:</span> safe-debug
+<span class="tok-k">description:</span> Reproduce first, isolate root cause,
+  write a regression test, then apply a minimal fix.
+<span class="tok-c">---</span>
+
+<span class="tok-h"># Safe Debug Protocol</span>
+1. Capture exact error, stack trace, and failing command.
+2. Reproduce reliably locally before editing any file.
+3. Rank top 1–3 root-cause hypotheses with file:line proof.
+4. Apply the smallest fix (no empty catch, no @ts-ignore).
+5. Re-run reproduction + full suite and report output.`,
+      cursor: `<span class="tok-c">---</span>
+<span class="tok-k">description:</span> Core engineering guardrails across repo
+<span class="tok-k">globs:</span> "**/*"
+<span class="tok-k">alwaysApply:</span> true
+<span class="tok-c">---</span>
+
+<span class="tok-h"># Project Core Rules (Cursor .mdc)</span>
+Follow AGENTS.md at the repository root.
+
+- Read memory-bank/progress.md before multi-file edits.
+- Add 1 happy-path + 1 edge-case test for new logic.
+- Never commit .env files or disable security/lint rules.`
+    };
+
     const i18n = {
       en: {
-        nav_cli: 'CLI Builder', nav_workflow: 'Workflow', nav_skills: 'Skills & Prompts', nav_agents: 'Agents', nav_docs: 'Playbook',
-        hero_pill: 'v2.0 • Zero-Dependency CLI • AGENTS.md • SKILL.md • MCP',
-        hero_h1_a: 'Stop Chatting with AI.', hero_h1_b: 'Ship Production Software.',
-        hero_desc: 'The open-source Context Engineering & Spec-Driven Development toolkit for beginners and seasoned coders. Scaffold clean rules, specs, memory bank, and portable AI agent skills in 30 seconds.',
-        hero_cta_1: '⚡ Build Your CLI Command', hero_cta_2: 'View Repository on GitHub →',
-        cli_title: '⚡ Interactive 30-Second Workspace Scaffolder',
-        cli_desc: 'Pick your preset and tools below — copy one zero-dependency command to scaffold your AI-ready repository without overwriting existing files.',
-        lbl_preset: '1. Preset', lbl_agents: '2. AI Agents', lbl_options: '3. Options',
-        wf_title: '🔄 From "Vibe Hangover" to Agentic Engineering',
-        wf_desc: 'Keep diffs small, specs crystal clear, and Git commits frequent so your AI agent stays accurate even at 50,000+ lines of code.',
-        wf_1_t: 'EARS Feature Spec', wf_1_d: 'Define crisp requirements + strict Out of Scope in specs/feature-spec.md.',
-        wf_2_t: 'Technical Design', wf_2_d: 'Approve exact files, API contracts, security checks, and test strategy first.',
-        wf_3_t: 'Atomic Tasks', wf_3_d: 'Execute one small task at a time with happy-path & edge-case tests.',
-        wf_4_t: 'Test & Save Game', wf_4_d: 'Run lint, test, build, then commit immediately. Revert cleanly if needed.',
-        wf_5_t: 'Security & Deploy', wf_5_d: 'Run OWASP Web + LLM audit, verify preview URL, and ship confidently.',
-        skills_title: '🧩 Portable Agent Skills (SKILL.md) & Prompt Packs',
-        skills_desc: 'Write once, run anywhere. Every skill uses progressive YAML frontmatter loading so your context window stays lean.',
-        sk_1: 'Guides any agent through Constitution → EARS Spec → Technical Plan → Atomic Build → Verification.',
-        sk_2: 'Stops blind AI guesswork loops: reproduce first, isolate root cause, add a regression test, then apply a minimal fix.',
-        sk_3: 'Audits secrets, auth/IDOR, SQLi/XSS, dependencies, and OWASP LLM/Agentic AI risks with severity-ranked file:line fixes.',
-        sk_4: 'Instant session recovery after /clear and concise progress + ADR syncing at the end of every coding session.',
-        agents_title: '🤖 Works Across Every Modern AI Coding Agent',
-        agents_desc: 'No vendor lock-in. Pick the agent that fits your workflow and budget — all templates share the same open standards.',
-        th_style: 'Interface', th_best: 'Best For', th_ctx: 'Context File',
-        ag_cursor: 'Visual diffs, beginners, multi-model freedom, Plan/Agent modes',
-        ag_claude: 'Deep multi-file reasoning, complex refactors, subagents, hooks',
-        ag_codex: 'Fast sandboxed execution, GitHub-native PR workflows',
-        ag_gemini: 'Generous free personal quota, massive context ingestion',
-        ag_opencode: 'Multi-model BYOK & local models, zero vendor lock-in',
-        docs_title: '📚 Deep-Dive Engineering Playbook',
-        docs_desc: 'Focused, modular guides instead of an unreadable wall of text. Jump straight to what you need.',
-        d1_t: 'AI Agents & Setup', d1_d: 'Agent comparison, install commands, and AI-friendly starter tech stacks.',
-        d2_t: 'Context Engineering & SDD', d2_d: '4-layer context setup, EARS specs, Memory Bank, and preventing context rot.',
-        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP servers (Context7, Playwright, GitHub, Supabase), hooks, and worktrees.',
-        d4_t: 'Security & Deployment', d4_d: '7 vibe coding pitfalls, OWASP Web + LLM checklist, secret leak runbook, Vercel/Cloudflare deploys.',
-        d5_t: 'Ecosystem & Troubleshooting', d5_d: 'Curated open-source repos, companion tools, and fast fixes when stuck.',
-        d6_t: 'Copy-Paste Prompt Library', d6_d: '6 curated prompt packs from Day-0 PRD to Staff-level PR review and deployment.',
-        cta_h: 'Built for builders shipping real software with AI',
-        cta_p: 'If this toolkit saved you hours of debugging or improved your workflow, drop a ⭐ on GitHub or open a PR to add your favorite skill!'
+        nav_cli: 'Scaffolder', nav_wf: 'Workflow', nav_skills: 'Skills', nav_agents: 'Agents', nav_docs: 'Playbook',
+        hero_eyebrow: 'Open-source toolkit · Context Engineering & SDD',
+        hero_h1_a: 'Stop chatting with AI.', hero_h1_b: 'Ship', hero_h1_em: 'structured', hero_h1_c: 'software.',
+        hero_lead: 'A zero-dependency CLI and engineering playbook that turns any repository into an AI-ready workspace—complete with AGENTS.md, Spec-Driven Development, Memory Bank, and portable SKILL.md workflows.',
+        hero_cta_1: 'Configure Scaffolder', hero_cta_2: 'Browse on GitHub ↗',
+        insp_badge: 'Actual scaffolded files',
+        strip_label: 'Works with open standards across',
+        s1_title: 'Cure the "Vibe Hangover" before line 2,000.',
+        s1_desc: 'Unstructured chat works for throwaway prototypes. Production software requires version-controlled context, explicit boundaries, and verifiable commits.',
+        diff_bad: 'Raw Vibe Coding', diff_good: 'Context Engineering + SDD',
+        b1_t: 'Ephemeral chat history:', b1_d: 'Agent forgets architectural choices after 50 turns and rewrites working modules.',
+        b2_t: 'Massive unreviewed diffs:', b2_d: 'One prompt touches 14 files, silently breaking edge cases and auth checks.',
+        b3_t: 'Guess-and-patch debug loops:', b3_d: 'Fixing one error spawns two more because root cause was never isolated.',
+        b4_t: 'Single-tool lock-in:', b4_d: "Instructions scattered across chat logs can't move between Cursor, Claude, or Codex.",
+        g1_t: 'Lean versioned context:', g1_d: 'AGENTS.md (<150 lines) + memory-bank/ restores full project state in seconds after /clear.',
+        g2_t: 'Spec before code:', g2_d: 'EARS requirements + strict Out of Scope lists prevent over-engineering and drift.',
+        g3_t: 'Atomic verified commits:', g3_d: 'One small task → happy-path + edge-case tests → green build → git commit.',
+        g4_t: 'Portable open standards:', g4_d: 'AGENTS.md, SKILL.md, and MCP work identically across every modern agent.',
+        s2_title: 'Scaffold your workspace in 30 seconds.',
+        s2_desc: 'Zero external packages. Runs directly via Node 18+ npx and never overwrites your existing files unless you explicitly pass --force.',
+        lbl_preset: 'Preset', lbl_agents: 'Target Agents', lbl_opts: 'Flags',
+        s3_title: 'Five disciplined stages from idea to ship.',
+        s3_desc: 'Each stage produces a concrete Markdown artifact or verified commit—zero hand-waving, zero lost context.',
+        w1_t: 'Specify', w1_d: 'Write EARS requirements and a strict Out of Scope list before touching code.',
+        w2_t: 'Plan', w2_d: 'Review exact files to create/edit, data contracts, security checks, and test plan.',
+        w3_t: 'Atomic Build', w3_d: 'Execute one small task at a time with happy-path and edge-case tests.',
+        w4_t: 'Verify & Save', w4_d: 'Run lint, tests, and build. Commit immediately as your Git save point.',
+        w5_t: 'Audit & Ship', w5_d: 'Run OWASP Web + LLM audit, verify preview deployment, and release cleanly.',
+        s4_title: 'Four battle-tested SKILL.md workflows.',
+        s4_desc: 'Progressive YAML frontmatter loading keeps your context window light until a skill is actually needed.',
+        sk1: 'Enforces Constitution → EARS Spec → Technical Plan → Atomic Build → Verification for every multi-file feature.',
+        sk2: 'Reproduce locally first, rank root-cause hypotheses with file:line evidence, write a regression test, then patch cleanly.',
+        sk3: 'Audits secrets, server-side auth/IDOR, SQLi/XSS, dependencies, and OWASP LLM/Agentic AI risks before every deploy.',
+        sk4: 'Restores state in 5 bullets after /clear and keeps progress.md and architectural ADRs crisp at session end.',
+        s5_title: 'Configure once. Switch agents freely.',
+        s5_desc: 'No single-vendor lock-in. Every template maps cleanly to the native instruction file of your favorite tool.',
+        th_type: 'Environment', th_strength: 'Primary Strength', th_files: 'Context Entry',
+        ag1: 'Visual inline diffs, multi-model switching, Plan & Agent modes',
+        ag2: 'Deep multi-file reasoning, complex refactors, hooks & subagents',
+        ag3: 'Fast sandboxed runs, GitHub-native PR & issue automation',
+        ag4: 'Generous free personal quota, massive repository context ingestion',
+        ag5: 'Multi-model BYOK & local weights, complete provider independence',
+        s6_title: 'Modular engineering manual & prompts.',
+        s6_desc: 'Clean, scannable reference docs and copy-paste prompts organized by delivery stage.',
+        d1_t: 'AI Agents & Environment Setup', d1_d: 'Install commands, comparison, and starter stacks',
+        d2_t: 'Context Engineering & SDD', d2_d: '4-layer context setup, EARS specs, and context hygiene',
+        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP servers (Context7, Playwright, GitHub, Supabase)',
+        d4_t: '7 Pitfalls, Security & Deployment', d4_d: 'OWASP Web + LLM checklist, secret rotation, Vercel/Cloudflare',
+        d5_t: 'Ecosystem & Troubleshooting', d5_d: 'Curated open-source repos, tools, and common fixes',
+        p1_t: 'Idea to PRD & Tech Stack', p1_d: 'Scope an MVP ruthlessly and pick the simplest stack',
+        p2_t: 'Spec-Driven Feature & Plan', p2_d: 'EARS specification, file map, and atomic task list',
+        p3_t: 'Atomic Build & Context Sync', p3_d: 'Execute 1 task cleanly, resume after /clear, update memory',
+        p4_t: 'Safe Debug, Refactor & Review', p4_d: 'Explain root cause first, behavior-preserving refactor',
+        p5_t: 'Security Audit & Deploy Runbook', p5_d: 'Pre-ship OWASP audit and production verification steps',
+        p6_t: 'Git Commits & PR Descriptions', p6_d: 'Conventional Commits and high-signal pull requests',
+        ft_h: 'Open-source, community-maintained, zero lock-in.',
+        ft_p: 'Star the repository if it improved your AI coding workflow—or open a pull request to share your favorite SKILL.md or prompt.'
       },
       vi: {
-        nav_cli: 'Tạo lệnh CLI', nav_workflow: 'Quy trình', nav_skills: 'Skills & Prompts', nav_agents: 'AI Agents', nav_docs: 'Cẩm nang',
-        hero_pill: 'v2.0 • CLI 0 thư viện phụ thuộc • AGENTS.md • SKILL.md • MCP',
-        hero_h1_a: 'Đừng chỉ chat với AI.', hero_h1_b: 'Hãy ship sản phẩm thật.',
-        hero_desc: 'Bộ công cụ Context Engineering & Spec-Driven Development mã nguồn mở cho cả người mới lẫn coder chuyên nghiệp. Khởi tạo rules, specs, memory bank và portable skills chỉ trong 30 giây.',
-        hero_cta_1: '⚡ Tạo lệnh khởi tạo ngay', hero_cta_2: 'Xem Repo trên GitHub →',
-        cli_title: '⚡ Công cụ tạo lệnh khởi tạo dự án trong 30 giây',
-        cli_desc: 'Chọn preset và AI agent bạn dùng — copy 1 lệnh duy nhất để tạo cấu trúc chuẩn mà không bao giờ ghi đè file cũ.',
-        lbl_preset: '1. Chọn Preset', lbl_agents: '2. AI Agents', lbl_options: '3. Tùy chọn',
-        wf_title: '🔄 Từ "Vibe Hangover" sang Agentic Engineering',
-        wf_desc: 'Giữ diff nhỏ, spec rõ ràng và commit thường xuyên để AI agent luôn chính xác ngay cả khi codebase lên tới hàng chục nghìn dòng.',
-        wf_1_t: 'Viết Spec chuẩn EARS', wf_1_d: 'Mô tả yêu cầu rõ ràng + danh sách Out of Scope chặt chẽ trong specs/feature-spec.md.',
-        wf_2_t: 'Thiết kế kỹ thuật', wf_2_d: 'Duyệt danh sách file, API contract, kiểm tra bảo mật và kế hoạch test trước khi code.',
-        wf_3_t: 'Chia Task nhỏ gọn', wf_3_d: 'Code từng task một kèm happy-path test và edge-case test.',
-        wf_4_t: 'Kiểm thử & Commit', wf_4_d: 'Chạy lint, test, build rồi commit ngay như save game. Sai thì rollback sạch.',
-        wf_5_t: 'Bảo mật & Deploy', wf_5_d: 'Audit OWASP Web + LLM, test trên preview URL và deploy tự tin.',
-        skills_title: '🧩 Portable Agent Skills (SKILL.md) & Bộ Prompt',
-        skills_desc: 'Viết một lần, chạy trên mọi agent. Mỗi skill nạp theo nhu cầu qua YAML frontmatter để tiết kiệm context window.',
-        sk_1: 'Dẫn dắt AI đi đúng quy trình Constitution → EARS Spec → Technical Plan → Code từng task → Verify.',
-        sk_2: 'Chấm dứt vòng lặp AI đoán mò: tái hiện lỗi trước, tìm nguyên nhân gốc, viết regression test rồi mới sửa.',
-        sk_3: 'Kiểm tra lộ secret, auth/IDOR, SQLi/XSS, dependencies và OWASP LLM/Agentic AI với báo cáo file:line rõ ràng.',
-        sk_4: 'Khôi phục ngữ cảnh tức thì sau /clear và đồng bộ progress + quyết định kiến trúc cuối mỗi buổi code.',
-        agents_title: '🤖 Tương thích với mọi AI Coding Agent hàng đầu',
-        agents_desc: 'Không bị khóa vào một hãng AI duy nhất. Chọn công cụ hợp gu và ngân sách của bạn — tất cả dùng chung chuẩn mở.',
-        th_style: 'Giao diện', th_best: 'Thế mạnh nổi bật', th_ctx: 'File ngữ cảnh',
-        ag_cursor: 'Xem diff trực quan, hợp người mới, đổi nhiều model, Plan/Agent mode',
-        ag_claude: 'Suy luận sâu đa file, refactor phức tạp, subagent, hooks mạnh',
-        ag_codex: 'Chạy nhanh trong sandbox, tích hợp quy trình GitHub PR cực tốt',
-        ag_gemini: 'Hạn mức miễn phí hào phóng qua tài khoản Google, context window cực lớn',
-        ag_opencode: 'Mã nguồn mở, tự chọn model BYOK / local, không vendor lock-in',
-        docs_title: '📚 Cẩm nang chuyên sâu theo từng chủ đề',
-        docs_desc: 'Chia nhỏ 5 bài viết súc tích, dễ tra cứu thay vì 1 file README dài hàng nghìn dòng.',
-        d1_t: 'Chọn & Cài đặt AI Agents', d1_d: 'So sánh công cụ, lệnh cài đặt chuẩn và gợi ý Tech Stack thân thiện với AI.',
-        d2_t: 'Context Engineering & SDD', d2_d: 'Kiến trúc ngữ cảnh 4 lớp, spec chuẩn EARS, Memory Bank và chống loãng context.',
-        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP server nên cài (Context7, Playwright, GitHub, Supabase), hooks và worktrees.',
-        d4_t: 'Bảo mật & Deploy Production', d4_d: '7 lỗi vibe coding hay gặp, checklist OWASP Web + LLM, xử lý lộ secret, deploy Vercel/Cloudflare.',
-        d5_t: 'Hệ sinh thái & Gỡ lỗi nhanh', d5_d: 'Các repo mã nguồn mở chất lượng, công cụ hỗ trợ và cách thoát kẹt khi AI lặp lỗi.',
-        d6_t: 'Thư viện Prompt Copy-Paste', d6_d: '6 nhóm prompt thực chiến từ PRD ngày đầu đến review PR và deploy.',
-        cta_h: 'Dành cho những builder muốn ship sản phẩm thật cùng AI',
-        cta_p: 'Nếu bộ công cụ này giúp bạn tiết kiệm hàng giờ debug hoặc nâng cấp quy trình code, hãy tặng dự án 1 ⭐ trên GitHub nhé!'
+        nav_cli: 'Khởi tạo CLI', nav_wf: 'Quy trình', nav_skills: 'Skills', nav_agents: 'Agents', nav_docs: 'Cẩm nang',
+        hero_eyebrow: 'Bộ công cụ mã nguồn mở · Context Engineering & SDD',
+        hero_h1_a: 'Đừng chỉ chat với AI.', hero_h1_b: 'Hãy ship phần mềm', hero_h1_em: 'bài bản', hero_h1_c: 'thực thụ.',
+        hero_lead: 'CLI không thư viện phụ thuộc cùng bộ cẩm nang kỹ thuật giúp biến mọi repo thành workspace chuẩn cho AI — đầy đủ AGENTS.md, Spec-Driven Development, Memory Bank và các skill chuẩn SKILL.md.',
+        hero_cta_1: 'Tùy chỉnh lệnh CLI', hero_cta_2: 'Xem trên GitHub ↗',
+        insp_badge: 'File mẫu được tạo thật',
+        strip_label: 'Tương thích chuẩn mở trên',
+        s1_title: 'Trị dứt điểm "Vibe Hangover" trước mốc 2.000 dòng code.',
+        s1_desc: 'Chat tự do chỉ hợp với bản demo dùng một lần. Sản phẩm chạy thật cần ngữ cảnh quản lý bằng Git, ranh giới phạm vi rõ ràng và từng commit đã kiểm thử.',
+        diff_bad: 'Vibe Coding tự phát', diff_good: 'Context Engineering + SDD',
+        b1_t: 'Lịch sử chat trôi nhanh:', b1_d: 'Sau 50 lượt chat AI quên kiến trúc cũ và tự viết lại module đang chạy tốt.',
+        b2_t: 'Diff khổng lồ khó review:', b2_d: 'Một prompt sửa 14 file cùng lúc, âm thầm làm hỏng edge case và kiểm tra quyền.',
+        b3_t: 'Vòng lặp đoán mò sửa lỗi:', b3_d: 'Fix 1 lỗi đẻ thêm 2 lỗi mới vì không phân tích nguyên nhân gốc trước khi sửa.',
+        b4_t: 'Bị khóa vào 1 công cụ:', b4_d: 'Hướng dẫn nằm rải rác trong chat, không thể chuyển qua lại giữa Cursor, Claude hay Codex.',
+        g1_t: 'Ngữ cảnh tinh gọn theo Git:', g1_d: 'AGENTS.md (<150 dòng) + memory-bank/ giúp AI nắm lại toàn bộ dự án trong vài giây sau /clear.',
+        g2_t: 'Viết Spec trước khi code:', g2_d: 'Yêu cầu chuẩn EARS + danh sách Out of Scope chặn đứng tình trạng AI tự vẽ thừa tính năng.',
+        g3_t: 'Commit nhỏ đã kiểm thử:', g3_d: 'Làm 1 task nhỏ → viết happy-path & edge-case test → build xanh → git commit ngay.',
+        g4_t: 'Chuẩn mở đa công cụ:', g4_d: 'AGENTS.md, SKILL.md và MCP dùng chung mượt mà trên mọi coding agent hiện đại.',
+        s2_title: 'Khởi tạo workspace chuẩn trong 30 giây.',
+        s2_desc: 'Không cài đặt thư viện ngoài. Chạy thẳng qua npx (Node 18+) và không bao giờ ghi đè file đã tồn tại trừ khi bạn truyền cờ --force.',
+        lbl_preset: 'Chọn Preset', lbl_agents: 'AI Agents sử dụng', lbl_opts: 'Tùy chọn',
+        s3_title: 'Năm bước kỷ luật từ ý tưởng đến sản phẩm.',
+        s3_desc: 'Mỗi bước tạo ra một tài liệu Markdown rõ ràng hoặc một commit đã kiểm thử — không mơ hồ, không rơi rớt ngữ cảnh.',
+        w1_t: 'Đặc tả (Spec)', w1_d: 'Viết yêu cầu chuẩn EARS và ranh giới Out of Scope rõ ràng trước khi đụng vào code.',
+        w2_t: 'Lập Plan', w2_d: 'Duyệt danh sách file tạo/sửa, API contract, kiểm tra bảo mật và chiến lược test.',
+        w3_t: 'Code từng task', w3_d: 'Thực thi từng task nhỏ độc lập kèm unit/edge-case test tương ứng.',
+        w4_t: 'Kiểm thử & Lưu', w4_d: 'Chạy lint, test, build rồi commit ngay như save game trước khi chuyển task.',
+        w5_t: 'Audit & Deploy', w5_d: 'Audit bảo mật OWASP Web + LLM, test trên preview URL rồi release an toàn.',
+        s4_title: 'Bốn quy trình SKILL.md thực chiến.',
+        s4_desc: 'Nạp thông minh theo YAML frontmatter để chỉ tiêu tốn token khi đúng tác vụ cần dùng.',
+        sk1: 'Áp dụng chặt chẽ Constitution → EARS Spec → Technical Plan → Code từng task → Verify cho mọi tính năng đa file.',
+        sk2: 'Tái hiện lỗi cục bộ trước, xếp hạng nguyên nhân gốc kèm dẫn chứng file:line, viết regression test rồi mới sửa.',
+        sk3: 'Kiểm tra lộ secret, auth/IDOR phía server, SQLi/XSS, dependencies và rủi ro OWASP LLM/Agentic AI trước mỗi lần deploy.',
+        sk4: 'Tóm tắt lại trạng thái trong 5 gạch đầu dòng sau /clear và đồng bộ progress.md + ADR cuối mỗi buổi code.',
+        s5_title: 'Cấu hình một lần. Đổi agent tùy thích.',
+        s5_desc: 'Không phụ thuộc một hãng AI nào. Mọi template đều khớp tự nhiên với file ngữ cảnh gốc của từng công cụ.',
+        th_type: 'Môi trường', th_strength: 'Thế mạnh nổi bật', th_files: 'File ngữ cảnh',
+        ag1: 'Diff trực quan, chuyển đổi nhiều model, chế độ Plan & Agent mượt',
+        ag2: 'Suy luận sâu đa file, refactor phức tạp, hooks & subagents mạnh',
+        ag3: 'Chạy nhanh trong sandbox, tự động hóa PR & issue GitHub cực tốt',
+        ag4: 'Hạn mức miễn phí hào phóng, đọc codebase context cực lớn',
+        ag5: 'Mã nguồn mở, tự chọn model BYOK / local, hoàn toàn độc lập',
+        s6_title: 'Cẩm nang kỹ thuật & thư viện prompt.',
+        s6_desc: 'Tài liệu chia mô-đun gọn gàng và bộ prompt copy-paste theo đúng từng giai đoạn xây sản phẩm.',
+        d1_t: 'AI Agents & Cài đặt môi trường', d1_d: 'Lệnh cài chuẩn, bảng so sánh và tech stack dễ code với AI',
+        d2_t: 'Context Engineering & SDD', d2_d: 'Kiến trúc ngữ cảnh 4 lớp, spec EARS và quản lý context',
+        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP server nên cài (Context7, Playwright, GitHub, Supabase)',
+        d4_t: '7 lỗi phổ biến, Bảo mật & Deploy', d4_d: 'Checklist OWASP Web + LLM, xoay key khi lộ, deploy Vercel/Cloudflare',
+        d5_t: 'Hệ sinh thái & Gỡ lỗi nhanh', d5_d: 'Các repo mã nguồn mở chất lượng, công cụ phụ trợ và cách xử lý lỗi',
+        p1_t: 'Từ Ý tưởng đến PRD & Tech Stack', p1_d: 'Chốt phạm vi MVP gọn gàng và chọn stack đơn giản nhất',
+        p2_t: 'Viết Spec & Technical Plan', p2_d: 'Đặc tả EARS, danh sách file và chia task nhỏ',
+        p3_t: 'Code từng task & Đồng bộ bộ nhớ', p3_d: 'Code đúng 1 task, khôi phục sau /clear, cập nhật progress',
+        p4_t: 'Debug, Refactor & Code Review', p4_d: 'Giải thích nguyên nhân gốc trước khi sửa, refactor giữ nguyên logic',
+        p5_t: 'Audit bảo mật & Checklist Deploy', p5_d: 'Kiểm tra OWASP trước khi ship và quy trình verify production',
+        p6_t: 'Git Commit & Mô tả Pull Request', p6_d: 'Conventional Commits và mô tả PR rõ ràng dễ review',
+        ft_h: 'Mã nguồn mở, cộng đồng duy trì, không ràng buộc nhà cung cấp.',
+        ft_p: 'Nếu bộ công cụ giúp quy trình code với AI của bạn gọn và chắc tay hơn, hãy tặng repo 1 ngôi sao trên GitHub hoặc gửi PR đóng góp skill mới nhé!'
       }
     };
 
+    // File Inspector tabs
+    const inspectorCode = document.getElementById('inspectorCode');
+    const tabBtns = document.querySelectorAll('.inspector-tabs .tab-btn');
+    function showSnippet(key) {
+      inspectorCode.innerHTML = snippets[key];
+      tabBtns.forEach(b => b.classList.toggle('active', b.dataset.file === key));
+    }
+    tabBtns.forEach(b => b.addEventListener('click', () => showSnippet(b.dataset.file)));
+    showSnippet('agents');
+
+    // Interactive CLI Builder
     let currentLang = 'en';
     let currentPreset = 'starter';
-
-    const presetButtons = document.querySelectorAll('#presetGroup .seg-btn');
+    const presetButtons = document.querySelectorAll('#presetGroup .seg');
     const agentBoxes = Array.from(document.querySelectorAll('#agentChecks input'));
     const optMcp = document.getElementById('optMcp');
     const optDryRun = document.getElementById('optDryRun');
@@ -656,43 +1457,44 @@
       const selectedAgents = agentBoxes.filter(b => b.checked).map(b => b.value);
       const parts = ['npx github:JunnDung/vibe-coding-for-everyone init'];
 
-      if (currentPreset !== 'starter') {
-        parts.push('--preset', currentPreset);
-      }
+      if (currentPreset !== 'starter') parts.push('--preset', currentPreset);
 
       const def = defaultAgents[currentPreset];
-      const agentsDiffer = selectedAgents.length > 0 &&
+      const differs = selectedAgents.length > 0 &&
         (selectedAgents.length !== def.length || selectedAgents.some(a => !def.includes(a)));
-      if (agentsDiffer) {
-        parts.push('--agents', selectedAgents.join(','));
-      }
+      if (differs) parts.push('--agents', selectedAgents.join(','));
 
-      if (optMcp.checked && currentPreset !== 'full') {
-        parts.push('--mcp');
-      }
-      if (optDryRun.checked) {
-        parts.push('--dry-run');
-      } else {
-        parts.push('--yes');
-      }
+      if (optMcp.checked && currentPreset !== 'full') parts.push('--mcp');
+      parts.push(optDryRun.checked ? '--dry-run' : '--yes');
 
       cliOutput.textContent = parts.join(' ');
 
-      const files = ['AGENTS.md'];
-      if (selectedAgents.includes('claude')) files.push('CLAUDE.md');
-      if (selectedAgents.includes('gemini')) files.push('GEMINI.md');
-      if (selectedAgents.includes('cursor')) files.push('.cursor/rules/project-core.mdc');
+      const rows = [['AGENTS.md', 'universal constitution (<150 lines)']];
+      if (selectedAgents.includes('claude')) rows.push(['CLAUDE.md', 'Claude Code pointer']);
+      if (selectedAgents.includes('gemini')) rows.push(['GEMINI.md', 'Gemini CLI pointer']);
+      if (selectedAgents.includes('cursor')) rows.push(['.cursor/rules/project-core.mdc', 'always-on Cursor rule']);
+
       if (currentPreset === 'minimal') {
-        files.push('specs/feature-spec.md', 'memory-bank/progress.md');
+        rows.push(['specs/feature-spec.md', 'EARS spec template']);
+        rows.push(['memory-bank/progress.md', 'session state log']);
       } else {
-        files.push('specs/* (4 files)', 'memory-bank/* (6 files)', '.agents/skills/* (4 skills)');
+        rows.push(['specs/{constitution,feature-spec,plan,tasks}.md', 'SDD kit (4 files)']);
+        rows.push(['memory-bank/*.md', 'project memory & ADRs (6 files)']);
+        rows.push(['.agents/skills/*/SKILL.md', '4 portable skills']);
         if (selectedAgents.includes('claude') || currentPreset === 'full') {
-          files.push('.claude/skills/*');
+          rows.push(['.claude/skills/*/SKILL.md', 'Claude Code skill sync']);
         }
       }
-      if (optMcp.checked || currentPreset === 'full') files.push('.mcp.json');
+      if (optMcp.checked || currentPreset === 'full') {
+        rows.push(['.mcp.json', 'Context7, GitHub, Playwright, Filesystem']);
+      }
 
-      filePreview.innerHTML = files.map(f => `<span class="file-tag">${f}</span>`).join('');
+      const modeLabel = optDryRun.checked ? '[DRY RUN] Preview output:' : 'Files created (existing files skipped safely):';
+      filePreview.innerHTML =
+        `<div class="tree-head">${modeLabel}</div>` +
+        rows.map(([f, note]) =>
+          `<div><span class="tree-add">+</span><span class="tree-file">${f}</span><span class="tree-note">— ${note}</span></div>`
+        ).join('');
     }
 
     presetButtons.forEach(btn => {
@@ -708,33 +1510,38 @@
     });
 
     [...agentBoxes, optMcp, optDryRun].forEach(el => el.addEventListener('change', updateBuilder));
+    updateBuilder();
 
-    document.getElementById('copyCmd').addEventListener('click', async (e) => {
-      const btn = e.currentTarget;
-      try {
-        await navigator.clipboard.writeText(cliOutput.textContent);
-        btn.textContent = currentLang === 'vi' ? 'Đã copy ✓' : 'Copied ✓';
-        setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
-      } catch {
-        btn.textContent = 'Select & Ctrl+C';
-      }
-    });
+    async function bindCopy(btnId, textElId) {
+      const btn = document.getElementById(btnId);
+      const textEl = document.getElementById(textElId);
+      btn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(textEl.textContent.trim());
+          btn.textContent = currentLang === 'vi' ? 'Đã copy' : 'Copied';
+          setTimeout(() => { btn.textContent = 'Copy'; }, 1500);
+        } catch {
+          btn.textContent = 'Ctrl+C';
+        }
+      });
+    }
+    bindCopy('copyHero', 'heroCmd');
+    bindCopy('copyCmd', 'cliOutput');
 
     document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
       root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
     });
 
-    document.getElementById('langToggle').addEventListener('click', () => {
+    document.getElementById('langToggle').addEventListener('click', (e) => {
       currentLang = currentLang === 'en' ? 'vi' : 'en';
       document.documentElement.lang = currentLang;
+      e.currentTarget.textContent = currentLang.toUpperCase();
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.dataset.i18n;
         if (i18n[currentLang][key]) el.textContent = i18n[currentLang][key];
       });
     });
-
-    updateBuilder();
   </script>
 </body>
 </html>
