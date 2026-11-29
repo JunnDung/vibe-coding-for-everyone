@@ -1,0 +1,22 @@
+---
+description: Core engineering rules and workflow guardrails applied across the entire project.
+globs: "**/*"
+alwaysApply: true
+---
+
+# Project Core Rules (Cursor)
+
+Follow `AGENTS.md` at the repository root as the source of truth.
+
+## Always Do
+- Read `memory-bank/progress.md` and active `specs/` before starting multi-file changes.
+- Keep edits minimal, scoped to the current task, and consistent with existing codebase patterns.
+- Validate all external/user inputs server-side and use parameterized queries / typed ORMs.
+- Add or update at least one happy-path test and one edge-case test for new business logic.
+- Run lint, typecheck, and tests after modifying code.
+
+## Never Do
+- Do not hardcode API keys, tokens, or credentials in source files.
+- Do not modify `.env` files or disable security checks / linters to silence errors.
+- Do not introduce new dependencies unless requested or clearly justified.
+- Do not leave dead code, debug `console.log` statements, or unverified `TODO` stubs.
