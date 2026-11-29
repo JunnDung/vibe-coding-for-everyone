@@ -1,0 +1,46 @@
+{
+  "name": "vibe-coding-for-everyone",
+  "version": "2.0.0",
+  "description": "Production-ready Vibe Coding & Context Engineering toolkit: AGENTS.md, CLAUDE.md, Cursor rules, Spec-Driven Development, Memory Bank, portable SKILL.md skills, and a zero-dependency scaffolder CLI.",
+  "type": "module",
+  "bin": {
+    "vibe-coding-for-everyone": "./bin/vibe-init.mjs",
+    "vibe-init": "./bin/vibe-init.mjs"
+  },
+  "files": [
+    "bin/",
+    "templates/",
+    "skills/",
+    "prompts/",
+    "docs/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "init": "node ./bin/vibe-init.mjs",
+    "test": "node --test test/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "vibe-coding",
+    "ai-coding",
+    "context-engineering",
+    "spec-driven-development",
+    "claude-code",
+    "codex-cli",
+    "cursor",
+    "gemini-cli",
+    "opencode",
+    "agents-md",
+    "skill-md",
+    "mcp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/JunnDung/vibe-coding-for-everyone.git"
+  },
+  "homepage": "https://junndung.github.io/vibe-coding-for-everyone/",
+  "license": "MIT"
+}
