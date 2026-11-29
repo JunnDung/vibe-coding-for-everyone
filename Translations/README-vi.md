@@ -1,0 +1,213 @@
+<div align="center">
+
+<img src="../assets/banner.svg" alt="Vibe Coding for Everyone Banner" width="100%" />
+
+<p>
+  <strong>Bộ công cụ &amp; cẩm nang mã nguồn mở cho lập trình với AI thời đại mới.</strong><br />
+  Chuyển từ "chat bừa rồi cầu may" sang <strong>Context Engineering</strong> &amp; <strong>Spec-Driven Development (SDD)</strong> bài bản — tương thích với mọi AI coding agent hàng đầu.
+</p>
+
+<p>
+  <a href="https://github.com/JunnDung/vibe-coding-for-everyone/stargazers">
+    <img src="https://img.shields.io/github/stars/JunnDung/vibe-coding-for-everyone?style=for-the-badge&color=f59e0b" alt="GitHub Stars" />
+  </a>
+  <a href="../LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge" alt="MIT License" />
+  </a>
+  <a href="../CONTRIBUTING.md">
+    <img src="https://img.shields.io/badge/PRs-Welcome-34d399?style=for-the-badge" alt="PRs Welcome" />
+  </a>
+  <a href="https://junndung.github.io/vibe-coding-for-everyone/">
+    <img src="https://img.shields.io/badge/Website-Live_Demo-0ea5e9?style=for-the-badge" alt="Live GitHub Pages Site" />
+  </a>
+  <a href="../bin/vibe-init.mjs">
+    <img src="https://img.shields.io/badge/CLI-Zero_Dependencies-a78bfa?style=for-the-badge" alt="Zero Dependencies CLI" />
+  </a>
+</p>
+
+<p>
+  <strong>🌐 Ngôn ngữ:</strong>
+  <a href="../README.md">English</a> · <strong>Tiếng Việt</strong> ·
+  <a href="https://junndung.github.io/vibe-coding-for-everyone/">🚀 Trang Web Tương Tác</a>
+</p>
+
+<p>
+  <a href="#-khởi-tạo-trong-30-giây">Khởi tạo nhanh</a> ·
+  <a href="#-trong-repo-có-gì">Trong repo có gì</a> ·
+  <a href="#-quy-trình-làm-việc-chuẩn">Quy trình</a> ·
+  <a href="#-chọn-ai-coding-agent-nào">Chọn AI Agent</a> ·
+  <a href="#-tài-liệu-chuyên-sâu">Tài liệu chi tiết</a> ·
+  <a href="#-đóng-góp">Đóng góp</a>
+</p>
+
+</div>
+
+---
+
+## Tại sao repo này khác biệt?
+
+Phần lớn tài liệu vibe coding hiện nay chỉ là một bài viết dài khó tra cứu, nhanh lỗi thời, hoặc bị trói vào một công cụ duy nhất. Thực tế, rất nhiều dự án vibe coding rơi vào **"Vibe Hangover"** sau ~2.000 dòng code: AI quên kiến trúc cũ, sửa chỗ này hỏng chỗ kia, và lọt lỗ hổng bảo mật lên production.
+
+**Vibe Coding for Everyone** được thiết kế cho cả **người mới bắt đầu** lẫn **lập trình viên chuyên nghiệp**, giúp bạn áp dụng ngay trong 30 giây:
+
+- **CLI khởi tạo 1 lệnh (0 thư viện phụ thuộc):** Chạy `npx` để sinh tự động `AGENTS.md`, `CLAUDE.md`, Cursor `.mdc` rules, thư mục `specs/` (SDD), `memory-bank/` và các skill chuẩn `SKILL.md`.
+- **Không phụ thuộc vào 1 hãng AI:** Dùng các chuẩn mở (`AGENTS.md`, `SKILL.md`, **MCP**) chạy tốt trên **Claude Code**, **Codex CLI**, **Cursor**, **Gemini CLI** và **OpenCode**.
+- **Hướng đến sản phẩm chạy thật (Production):** Tích hợp checklist bảo mật OWASP Web + LLM/Agentic AI, spec theo chuẩn EARS, quy trình debug theo nguyên nhân gốc và bộ prompt thực chiến.
+
+---
+
+## ⚡ Khởi tạo trong 30 giây
+
+Chạy CLI ngay trong thư mục dự án của bạn (mặc định **không bao giờ** ghi đè file đã tồn tại, trừ khi bạn thêm `--force`):
+
+```bash
+# Chế độ tương tác (chọn starter, full, hoặc minimal)
+npx github:JunnDung/vibe-coding-for-everyone
+
+# Cài nhanh bộ Starter (AGENTS.md + CLAUDE.md + Cursor rules + Specs + Memory Bank + Skills)
+npx github:JunnDung/vibe-coding-for-everyone init --yes
+
+# Cài bộ Full (+ GEMINI.md + file mẫu .mcp.json)
+npx github:JunnDung/vibe-coding-for-everyone init --preset full --yes
+
+# Xem trước những file sẽ tạo mà không ghi lên ổ cứng
+npx github:JunnDung/vibe-coding-for-everyone init --dry-run
+```
+
+### Cấu trúc file được tạo tự động
+
+```text
+your-project/
+├── AGENTS.md                        # Hiến pháp dự án (<150 dòng) dùng chung mọi AI agent
+├── CLAUDE.md                        # File cấu hình cho Claude Code (trỏ về AGENTS.md)
+├── .cursor/rules/project-core.mdc   # Luật luôn áp dụng cho Cursor (định dạng .mdc mới)
+├── specs/                           # Bộ khung Spec-Driven Development (SDD)
+│   ├── constitution.md              # Nguyên tắc kiến trúc & bảo mật bất biến
+│   ├── feature-spec.md              # Yêu cầu chuẩn EARS + ranh giới In/Out of Scope
+│   ├── plan.md                      # Thiết kế kỹ thuật, danh sách file, contract, kế hoạch test
+│   └── tasks.md                     # Danh sách task nhỏ gọn, kiểm chứng được
+├── memory-bank/                     # Bộ nhớ dự án bền vững khi reset context
+│   ├── product-requirements.md
+│   ├── tech-stack.md
+│   ├── implementation-plan.md
+│   ├── progress.md                  # Cập nhật cuối mỗi buổi làm việc
+│   ├── architecture.md
+│   └── decisions.md                 # Ghi nhận quyết định kiến trúc (ADR)
+└── .agents/skills/ & .claude/skills/
+    ├── spec-driven-feature/SKILL.md # Spec -> Plan -> Code từng task -> Verify
+    ├── safe-debug/SKILL.md          # Tái hiện -> Tìm nguyên nhân gốc -> Test -> Fix
+    ├── pre-ship-security-audit/SKILL.md  # Audit bảo mật OWASP Web + LLM trước deploy
+    └── memory-bank-sync/SKILL.md    # Khôi phục ngữ cảnh & lưu tiến độ nhanh
+```
+
+> **Mẹo:** Chạy `npx github:JunnDung/vibe-coding-for-everyone list` để xem danh sách preset, agent và skill có sẵn.
+
+---
+
+## 🔄 Quy trình làm việc chuẩn
+
+Đừng yêu cầu AI "code nguyên cả app trong 1 prompt". Hãy chạy theo vòng lặp **Context Engineering + Spec-Driven Development**:
+
+```mermaid
+flowchart LR
+    A[💡 Ý tưởng / PRD] --> B[📝 Feature Spec<br/>EARS + Scope]
+    B --> C[🗺️ Technical Plan<br/>Files & Contracts]
+    C --> D[✅ Task nhỏ<br/>1 phạm vi rõ ràng]
+    D --> E[🤖 AI viết code<br/>+ Viết test]
+    E --> F{Test & Build<br/>Pass?}
+    F -- Chưa --> G[🔍 Safe Debug<br/>Tìm nguyên nhân gốc]
+    G --> E
+    F -- Đạt --> H[💾 Git Commit<br/>Save Game]
+    H --> I{Còn task?}
+    I -- Còn --> D
+    I -- Hết --> J[🛡️ Security Audit<br/>& Deploy]
+```
+
+---
+
+## 📦 Trong repo có gì?
+
+| Thành phần | Đường dẫn | Công dụng |
+| --- | --- | --- |
+| **CLI Khởi tạo** | [`bin/vibe-init.mjs`](../bin/vibe-init.mjs) | Công cụ Node.js 0 dependency với preset `minimal`, `starter`, `full`, cờ `--agents`, `--mcp`, `--dry-run` |
+| **Bộ Template chuẩn** | [`templates/`](../templates/) | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/project-core.mdc`, `mcp.json`, `specs/`, `memory-bank/` |
+| **Portable Agent Skills** | [`skills/`](../skills/) | 4 skill chuẩn `SKILL.md` chạy chung cho Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode |
+| **Thư viện Prompt** | [`prompts/`](../prompts/) | 6 nhóm prompt thực chiến copy-paste dùng ngay từ PRD đến Security Audit & PR |
+| **Tài liệu chuyên sâu** | [`docs/`](../docs/) | 5 bài hướng dẫn gọn gàng, cập nhật thực tế (thay vì 1 file README gần 2.000 dòng) |
+
+---
+
+## 🤖 Chọn AI Coding Agent nào?
+
+Toàn bộ template, `SKILL.md` và cấu hình MCP trong repo đều tương thích đa công cụ:
+
+| Agent | Giao diện | Thế mạnh nổi bật | File ngữ cảnh | Phương án tiết kiệm / Free |
+| --- | --- | --- | --- | --- |
+| **[Cursor](https://cursor.com/)** | IDE tích hợp AI | UX trực quan nhất, xem diff dễ, đổi qua lại nhiều model | `AGENTS.md` + `.cursor/rules/*.mdc` | Có gói Hobby miễn phí |
+| **[Claude Code](https://code.claude.com/docs/en/quickstart)** | Terminal CLI / IDE | Suy luận sâu đa file, refactor phức tạp, subagent, hooks | `CLAUDE.md` + `AGENTS.md` | Claude Pro / API |
+| **[Codex CLI](https://github.com/openai/codex)** | Terminal CLI / Cloud | Chạy nhanh trong sandbox, tích hợp GitHub PR mạnh | `AGENTS.md` | Gói ChatGPT Plus / API |
+| **[Gemini CLI](https://github.com/google-gemini/gemini-cli)** | CLI mã nguồn mở | Hạn mức miễn phí hào phóng, context window cực lớn | `GEMINI.md` + `AGENTS.md` | Miễn phí qua tài khoản Google |
+| **[OpenCode](https://opencode.ai/)** | CLI mã nguồn mở | Tự chọn mọi model (BYOK / model local), không bị lock-in | `AGENTS.md` | Miễn phí (mã nguồn mở) |
+
+> **Combo được coder dùng nhiều nhất:** **Cursor** làm editor chính để duyệt code & chỉnh nhanh + **Claude Code**, **Codex CLI** hoặc **Gemini CLI** ngay trong terminal để giao các task dài nhiều file.
+
+---
+
+## 📚 Tài liệu chuyên sâu
+
+Đọc đúng phần bạn cần theo tiến độ dự án:
+
+1. **[01 — Cài đặt & chọn AI Coding Agent](../docs/01-agents-setup.md)** — So sánh chi tiết, lệnh cài đặt chuẩn và gợi ý Tech Stack tối ưu cho AI.
+2. **[02 — Context Engineering & Spec-Driven Development](../docs/02-context-engineering-and-sdd.md)** — Cách trị "Vibe Hangover" bằng `AGENTS.md` tinh gọn, spec chuẩn EARS, Memory Bank và quản lý context.
+3. **[03 — Portable Skills (`SKILL.md`), MCP Servers, Hooks & Subagents](../docs/03-skills-mcp-hooks.md)** — Top 6 MCP server hữu ích nhất (Context7, GitHub, Playwright, Supabase, Postgres, Filesystem), Skills over MCP và hooks tự động.
+4. **[04 — 7 lỗi Vibe Coding phổ biến, Bảo mật & Deploy](../docs/04-security-and-deploy.md)** — Checklist OWASP Web + LLM + Agentic AI, xử lý sự cố lộ secret và deploy lên Vercel/Cloudflare/Railway trong 3 phút.
+5. **[05 — Hệ sinh thái, Công cụ & Xử lý lỗi thường gặp](../docs/05-ecosystem-resources.md)** — Tài nguyên chính thức, repo mã nguồn mở chất lượng và cách gỡ kẹt nhanh.
+
+### Bộ Prompt Copy-Paste Theo Giai Đoạn
+- [`prompts/01-idea-to-prd.md`](../prompts/01-idea-to-prd.md) — Từ ý tưởng sang PRD gọn & chọn Tech Stack đơn giản nhất
+- [`prompts/02-spec-and-plan.md`](../prompts/02-spec-and-plan.md) — Viết Feature Spec (EARS) → Technical Plan & chia task nhỏ
+- [`prompts/03-step-by-step-build.md`](../prompts/03-step-by-step-build.md) — Code từng task, khôi phục sau `/clear` & cập nhật Memory Bank
+- [`prompts/04-debug-and-refactor.md`](../prompts/04-debug-and-refactor.md) — Debug theo nguyên nhân gốc, refactor an toàn & review code trước merge
+- [`prompts/05-security-and-deploy.md`](../prompts/05-security-and-deploy.md) — Audit bảo mật OWASP Web/LLM & checklist deploy production
+- [`prompts/06-git-and-pr.md`](../prompts/06-git-and-pr.md) — Viết Conventional Commit & mô tả Pull Request chuyên nghiệp
+
+<details>
+<summary><strong>⚡ Cheat Sheet dùng hằng ngày (bấm để mở)</strong></summary>
+
+1. **Đầu buổi code:** Nhờ AI đọc `AGENTS.md`, `memory-bank/progress.md` và chạy `git status`.
+2. **Trước khi làm tính năng mới:** Viết và duyệt `specs/feature-spec.md` (ghi rõ *Out of Scope*) cùng `specs/plan.md`.
+3. **Trong lúc code:** Làm **1 task nhỏ** mỗi lượt → chạy test & build → `git commit` ngay.
+4. **Khi đoạn chat quá dài:** Đồng bộ `memory-bank/progress.md`, sau đó chạy `/compact` hoặc `/clear`.
+5. **Trước khi deploy:** Chạy skill `pre-ship-security-audit`, kiểm tra `npm run build` + `npm audit`, test kỹ trên preview URL.
+
+</details>
+
+---
+
+## 🤝 Đóng góp
+
+Mọi đóng góp thêm `SKILL.md`, prompt thực chiến, template chuẩn, cải tiến CLI hoặc bản dịch đều được hoan nghênh!
+
+1. Fork repo & tạo nhánh mới (`git checkout -b feat/add-my-skill`).
+2. Chạy `npm test` để kiểm tra CLI, frontmatter của skill và toàn bộ link Markdown.
+3. Mở Pull Request — xem hướng dẫn chi tiết tại [CONTRIBUTING.md](../CONTRIBUTING.md).
+
+---
+
+## ⭐ Ủng hộ dự án
+
+Nếu bộ công cụ này giúp bạn tiết kiệm hàng giờ debug hoặc ship sản phẩm nhanh hơn, **hãy tặng dự án 1 ngôi sao ⭐** và chia sẻ cho bạn bè cùng xây dựng với AI nhé!
+
+<a href="https://star-history.com/#JunnDung/vibe-coding-for-everyone&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=JunnDung/vibe-coding-for-everyone&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=JunnDung/vibe-coding-for-everyone&type=Date" />
+    <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=JunnDung/vibe-coding-for-everyone&type=Date" width="100%" />
+  </picture>
+</a>
+
+---
+
+<div align="center">
+  <em>Giấy phép MIT · Từ ý tưởng đến sản phẩm chạy thật cùng quy trình AI bài bản.</em>
+</div>
