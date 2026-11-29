@@ -1,0 +1,32 @@
+name: Add Skill, Prompt, or Resource
+description: Suggest a new AI coding skill, prompt, MCP server, or resource for the playbook.
+title: "[Resource]: "
+labels: ["enhancement", "resource"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Agent Skill (SKILL.md)
+        - Prompt Template
+        - Project Template (AGENTS.md / CLAUDE.md / Rules)
+        - MCP Server
+        - Guide / Documentation
+        - Translation
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name / Link
+      placeholder: "e.g., Playwright MCP / https://github.com/..."
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Why is it useful for modern vibe coders & developers?
+      placeholder: Describe the problem it solves and which agents it works with (Claude Code, Codex, Cursor, Gemini CLI, OpenCode...).
+    validations:
+      required: true

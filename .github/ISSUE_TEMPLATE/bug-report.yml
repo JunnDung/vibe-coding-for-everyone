@@ -1,0 +1,24 @@
+name: Bug Report / Outdated Info
+description: Report a CLI bug, broken link, or outdated AI agent command/guide.
+title: "[Fix]: "
+labels: ["bug"]
+body:
+  - type: input
+    id: location
+    attributes:
+      label: Affected File or Command
+      placeholder: "e.g., bin/vibe-init.mjs or docs/01-agents-setup.md"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: What happened?
+      placeholder: Explain the issue or outdated information clearly.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior / Suggested update
+      placeholder: What should happen instead?
