@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Guided Learning Paths (Start Here)
+    url: https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/00-start-here-learning-path.md
+    about: Pick the 7-Day Beginner Roadmap, 60-Min Engineer Track, or Team Rollout guide.
+  - name: Interactive Web Site & CLI Builder
+    url: https://junndung.github.io/vibe-coding-for-everyone/
+    about: Build your custom npx scaffolder command and preview files online.
+  - name: Complete Worked Example (DevMark)
+    url: https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/examples/bookmark-manager-walkthrough/README.md
+    about: See real filled-out AGENTS.md, EARS specs, technical plans, tasks, and ADRs.
