@@ -195,11 +195,18 @@ test('all relative markdown links in README, Translations, CONTRIBUTING, docs, a
   assert.deepEqual(broken, [], `Broken relative links found:\n${broken.join('\n')}`);
 });
 
-test('GitHub Pages site, changelog, and release workflows are present and valid', () => {
+test('GitHub Pages site, community health files, changelog, and release workflows are present and valid', () => {
   const requiredFiles = [
     'site/index.html',
     'site/favicon.svg',
+    'site/social-preview.png',
+    'assets/social-preview.png',
     'CHANGELOG.md',
+    'CODE_OF_CONDUCT.md',
+    'SECURITY.md',
+    '.github/dependabot.yml',
+    '.github/ISSUE_TEMPLATE/config.yml',
+    '.github/ISSUE_TEMPLATE/question.md',
     '.github/workflows/ci.yml',
     '.github/workflows/pages.yml',
     '.github/workflows/release.yml',
