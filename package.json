@@ -1,7 +1,7 @@
 {
   "name": "vibe-coding-for-everyone",
-  "version": "2.0.0",
-  "description": "Production-ready Vibe Coding & Context Engineering toolkit: AGENTS.md, CLAUDE.md, Cursor rules, Spec-Driven Development, Memory Bank, portable SKILL.md skills, and a zero-dependency scaffolder CLI.",
+  "version": "2.1.0",
+  "description": "Production-ready Vibe Coding & Context Engineering toolkit: AGENTS.md, CLAUDE.md, Cursor rules, Spec-Driven Development, Memory Bank, portable SKILL.md skills, and a zero-dependency scaffolder & doctor CLI.",
   "type": "module",
   "bin": {
     "vibe-coding-for-everyone": "./bin/vibe-init.mjs",
@@ -13,11 +13,13 @@
     "skills/",
     "prompts/",
     "docs/",
+    "examples/",
     "README.md",
     "LICENSE"
   ],
   "scripts": {
     "init": "node ./bin/vibe-init.mjs",
+    "doctor": "node ./bin/vibe-init.mjs doctor",
     "test": "node --test test/*.test.mjs"
   },
   "engines": {

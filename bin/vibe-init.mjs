@@ -16,9 +16,19 @@ const PKG = JSON.parse(
 
 const SKILL_NAMES = [
   'spec-driven-feature',
+  'test-first-tdd',
   'safe-debug',
+  'pr-review',
   'pre-ship-security-audit',
   'memory-bank-sync',
+];
+
+const SECRET_PATTERNS = [
+  { label: 'OpenAI/Anthropic key', regex: /\bsk-[a-zA-Z0-9_-]{16,}\b/ },
+  { label: 'GitHub PAT', regex: /\bgh[pousr]_[a-zA-Z0-9]{20,}\b/ },
+  { label: 'Supabase access token', regex: /\bsbp_[a-zA-Z0-9]{20,}\b/ },
+  { label: 'AWS access key', regex: /\bAKIA[0-9A-Z]{16}\b/ },
+  { label: 'Google API key', regex: /\bAIza[0-9A-Za-z_-]{30,}\b/ },
 ];
 
 const MEMORY_BANK_FILES = [
@@ -63,6 +73,9 @@ export function parseArgs(argv) {
       args.version = true;
     } else if (token === 'list' && !positionalSet) {
       args.command = 'list';
+      positionalSet = true;
+    } else if (token === 'doctor' && !positionalSet) {
+      args.command = 'doctor';
       positionalSet = true;
     } else if (token === 'init' && !positionalSet) {
       args.command = 'init';
@@ -251,10 +264,139 @@ export function executeCopyPlan(plan, targetDir, { force = false, dryRun = false
   return results;
 }
 
+export function runDoctor(targetDir) {
+  const checks = [];
+  const add = (status, label, detail) => checks.push({ status, label, detail });
+
+  // 1. Root AGENTS.md & context bloat check
+  const agentsPath = path.join(targetDir, 'AGENTS.md');
+  if (fs.existsSync(agentsPath)) {
+    const lines = fs.readFileSync(agentsPath, 'utf8').split(/\r?\n/).length;
+    if (lines <= 200) {
+      add('pass', 'AGENTS.md', `Found (${lines} lines — lean & token-efficient)`);
+    } else {
+      add(
+        'warn',
+        'AGENTS.md',
+        `Found (${lines} lines — consider trimming below 150–200 lines to avoid context bloat)`,
+      );
+    }
+  } else {
+    add('fail', 'AGENTS.md', 'Missing — run `vibe-init init --yes` to scaffold');
+  }
+
+  // 2. Tool-specific entry points
+  const wrappers = [];
+  if (fs.existsSync(path.join(targetDir, 'CLAUDE.md'))) wrappers.push('CLAUDE.md');
+  if (fs.existsSync(path.join(targetDir, 'GEMINI.md'))) wrappers.push('GEMINI.md');
+  if (fs.existsSync(path.join(targetDir, '.cursor', 'rules'))) wrappers.push('.cursor/rules/');
+  if (wrappers.length > 0) {
+    add('pass', 'Agent entry files', `Detected: ${wrappers.join(', ')}`);
+  } else {
+    add('warn', 'Agent entry files', 'No CLAUDE.md, GEMINI.md, or .cursor/rules/ detected (optional if using AGENTS.md only)');
+  }
+
+  // 3. SDD specs/
+  const specsDir = path.join(targetDir, 'specs');
+  if (fs.existsSync(specsDir) && fs.statSync(specsDir).isDirectory()) {
+    const mdCount = fs.readdirSync(specsDir).filter((f) => f.endsWith('.md')).length;
+    add('pass', 'Spec-Driven Development (specs/)', `Found ${mdCount} spec markdown file(s)`);
+  } else {
+    add('warn', 'Spec-Driven Development (specs/)', 'Not found — add specs/feature-spec.md before multi-file features');
+  }
+
+  // 4. Memory Bank
+  const progressPath = path.join(targetDir, 'memory-bank', 'progress.md');
+  if (fs.existsSync(progressPath)) {
+    add('pass', 'Memory Bank', 'Found memory-bank/progress.md for session handoffs');
+  } else {
+    add('warn', 'Memory Bank', 'Missing memory-bank/progress.md — helps agents resume after /clear');
+  }
+
+  // 5. Portable Agent Skills
+  const skillDirs = [
+    path.join(targetDir, '.agents', 'skills'),
+    path.join(targetDir, '.claude', 'skills'),
+  ].filter((d) => fs.existsSync(d) && fs.statSync(d).isDirectory());
+
+  if (skillDirs.length === 0) {
+    add('warn', 'Portable Skills (SKILL.md)', 'No .agents/skills/ or .claude/skills/ directory found');
+  } else {
+    let validCount = 0;
+    const invalid = [];
+    for (const base of skillDirs) {
+      for (const entry of fs.readdirSync(base, { withFileTypes: true })) {
+        if (!entry.isDirectory()) continue;
+        const skillFile = path.join(base, entry.name, 'SKILL.md');
+        if (!fs.existsSync(skillFile)) continue;
+        const raw = fs.readFileSync(skillFile, 'utf8');
+        const hasFrontmatter = /^---\r?\n[\s\S]*?\r?\n---/.test(raw);
+        const hasName = /^name:\s*.+/m.test(raw);
+        const hasDesc = /^description:\s*.+/m.test(raw);
+        if (hasFrontmatter && hasName && hasDesc) {
+          validCount += 1;
+        } else {
+          invalid.push(path.relative(targetDir, skillFile));
+        }
+      }
+    }
+    if (invalid.length > 0) {
+      add('fail', 'Portable Skills (SKILL.md)', `Invalid frontmatter in: ${invalid.join(', ')}`);
+    } else {
+      add('pass', 'Portable Skills (SKILL.md)', `Verified ${validCount} valid SKILL.md file(s)`);
+    }
+  }
+
+  // 6. .gitignore & .env protection
+  const gitignorePath = path.join(targetDir, '.gitignore');
+  if (!fs.existsSync(gitignorePath)) {
+    add('warn', '.gitignore (.env safety)', 'No .gitignore found — ensure .env and .env.local are ignored before committing');
+  } else {
+    const content = fs.readFileSync(gitignorePath, 'utf8');
+    const ignoresEnv = /^\s*\.env(\*|\.local)?\s*$/m.test(content);
+    if (ignoresEnv) {
+      add('pass', '.gitignore (.env safety)', 'Excludes .env files from Git');
+    } else {
+      add('fail', '.gitignore (.env safety)', '.gitignore does not exclude .env — add `.env` and `.env.local` immediately');
+    }
+  }
+
+  // 7. MCP config secret scan
+  const mcpCandidates = [
+    path.join(targetDir, '.mcp.json'),
+    path.join(targetDir, '.cursor', 'mcp.json'),
+  ].filter((p) => fs.existsSync(p));
+
+  if (mcpCandidates.length > 0) {
+    const leaks = [];
+    for (const file of mcpCandidates) {
+      const text = fs.readFileSync(file, 'utf8');
+      for (const { label, regex } of SECRET_PATTERNS) {
+        if (regex.test(text)) {
+          leaks.push(`${path.relative(targetDir, file)} (${label})`);
+        }
+      }
+    }
+    if (leaks.length > 0) {
+      add('fail', 'MCP secret scan', `Hardcoded secret detected in ${leaks.join(', ')} — use \${ENV_VAR} instead`);
+    } else {
+      add('pass', 'MCP secret scan', `Checked ${mcpCandidates.length} MCP config file(s) — zero hardcoded secrets`);
+    }
+  }
+
+  const summary = {
+    pass: checks.filter((c) => c.status === 'pass').length,
+    warn: checks.filter((c) => c.status === 'warn').length,
+    fail: checks.filter((c) => c.status === 'fail').length,
+  };
+
+  return { targetDir, checks, summary };
+}
+
 function printHelp() {
   console.log(`
 Vibe Coding for Everyone CLI (v${PKG.version})
-Scaffold AGENTS.md, CLAUDE.md, Cursor rules, Specs (SDD), Memory Bank, and portable SKILL.md skills in seconds.
+Scaffold and audit AGENTS.md, CLAUDE.md, Cursor rules, Specs (SDD), Memory Bank, and portable SKILL.md skills.
 
 Usage:
   npx github:JunnDung/vibe-coding-for-everyone [command] [options]
@@ -262,6 +404,7 @@ Usage:
 
 Commands:
   init                Scaffold AI coding workspace files (default)
+  doctor              Audit a repository's AI-readiness, context hygiene, and secret safety
   list                List available presets, templates, and portable skills
   help                Show this help message
 
@@ -281,6 +424,7 @@ Options:
 
 Examples:
   npx github:JunnDung/vibe-coding-for-everyone init --yes
+  npx github:JunnDung/vibe-coding-for-everyone doctor
   npx github:JunnDung/vibe-coding-for-everyone init --preset full --dir ./my-app
   npx github:JunnDung/vibe-coding-for-everyone init --agents claude,cursor --mcp --dry-run
 `);
@@ -349,6 +493,22 @@ export async function runCli(argv = process.argv.slice(2)) {
   }
   if (args.command === 'list') {
     printList();
+    return 0;
+  }
+  if (args.command === 'doctor') {
+    const report = runDoctor(args.dir);
+    const icons = { pass: 'PASS', warn: 'WARN', fail: 'FAIL' };
+    console.log(`\nVibe Coding Doctor — Workspace Health Check (${report.targetDir})\n`);
+    for (const check of report.checks) {
+      console.log(`  [${icons[check.status]}] ${check.label}: ${check.detail}`);
+    }
+    console.log(
+      `\nSummary: ${report.summary.pass} passed, ${report.summary.warn} warnings, ${report.summary.fail} failed.`,
+    );
+    if (report.summary.fail > 0) {
+      console.log('Tip: Run `npx github:JunnDung/vibe-coding-for-everyone init --yes` or fix the [FAIL] items above.\n');
+      return 1;
+    }
     return 0;
   }
   if (args.command !== 'init') {

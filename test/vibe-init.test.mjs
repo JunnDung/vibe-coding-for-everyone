@@ -10,6 +10,7 @@ import {
   parseArgs,
   buildCopyPlan,
   executeCopyPlan,
+  runDoctor,
 } from '../bin/vibe-init.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -107,7 +108,7 @@ test('every SKILL.md has valid YAML frontmatter with name and description', () =
     .readdirSync(skillsDir, { withFileTypes: true })
     .filter((e) => e.isDirectory());
 
-  assert.ok(entries.length >= 4, 'Expected at least 4 skills');
+  assert.ok(entries.length >= 6, 'Expected at least 6 skills');
 
   for (const entry of entries) {
     const skillPath = path.join(skillsDir, entry.name, 'SKILL.md');
@@ -119,7 +120,32 @@ test('every SKILL.md has valid YAML frontmatter with name and description', () =
   }
 });
 
-test('all relative markdown links in README, Translations, CONTRIBUTING, and docs resolve to real files', () => {
+test('doctor passes on a healthy scaffolded workspace and flags secrets or missing .env ignore', () => {
+  const tmpDir = makeTempDir();
+  try {
+    const plan = buildCopyPlan(parseArgs(['init', '--preset', 'full', '--yes']));
+    executeCopyPlan(plan, tmpDir);
+    fs.writeFileSync(path.join(tmpDir, '.gitignore'), 'node_modules/\n.env\n.env.local\n', 'utf8');
+
+    const healthy = runDoctor(tmpDir);
+    assert.equal(healthy.summary.fail, 0, JSON.stringify(healthy.checks));
+    assert.ok(healthy.summary.pass >= 6);
+
+    // Inject a fake leaked token into .mcp.json and remove .env from .gitignore
+    fs.writeFileSync(path.join(tmpDir, '.gitignore'), 'node_modules/\n', 'utf8');
+    fs.writeFileSync(
+      path.join(tmpDir, '.mcp.json'),
+      JSON.stringify({ mcpServers: { github: { env: { TOKEN: 'ghp_1234567890abcdefghij123456' } } } }),
+      'utf8',
+    );
+    const unhealthy = runDoctor(tmpDir);
+    assert.ok(unhealthy.summary.fail >= 2, JSON.stringify(unhealthy.checks));
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('all relative markdown links in README, Translations, CONTRIBUTING, docs, and examples resolve to real files', () => {
   const mdFiles = [
     path.join(REPO_ROOT, 'README.md'),
     path.join(REPO_ROOT, 'CONTRIBUTING.md'),
@@ -136,6 +162,7 @@ test('all relative markdown links in README, Translations, CONTRIBUTING, and doc
 
   collectMd(path.join(REPO_ROOT, 'docs'));
   collectMd(path.join(REPO_ROOT, 'Translations'));
+  collectMd(path.join(REPO_ROOT, 'examples'));
 
   const linkRegex = /!?\[[^\]]*\]\(([^)]+)\)/g;
   const broken = [];
