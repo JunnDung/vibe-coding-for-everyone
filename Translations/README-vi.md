@@ -8,20 +8,23 @@
 </p>
 
 <p>
+  <a href="https://github.com/JunnDung/vibe-coding-for-everyone/actions/workflows/ci.yml">
+    <img src="https://img.shields.io/github/actions/workflow/status/JunnDung/vibe-coding-for-everyone/ci.yml?style=flat-square&label=CI&labelColor=18181b&color=22c55e" alt="CI Status" />
+  </a>
+  <a href="https://github.com/JunnDung/vibe-coding-for-everyone/releases/latest">
+    <img src="https://img.shields.io/github/v/release/JunnDung/vibe-coding-for-everyone?style=flat-square&label=Release&labelColor=18181b&color=f97316" alt="Latest Release" />
+  </a>
   <a href="https://github.com/JunnDung/vibe-coding-for-everyone/stargazers">
-    <img src="https://img.shields.io/github/stars/JunnDung/vibe-coding-for-everyone?style=for-the-badge&color=f59e0b" alt="GitHub Stars" />
-  </a>
-  <a href="../LICENSE">
-    <img src="https://img.shields.io/badge/License-MIT-38bdf8?style=for-the-badge" alt="MIT License" />
-  </a>
-  <a href="../CONTRIBUTING.md">
-    <img src="https://img.shields.io/badge/PRs-Welcome-34d399?style=for-the-badge" alt="PRs Welcome" />
+    <img src="https://img.shields.io/github/stars/JunnDung/vibe-coding-for-everyone?style=flat-square&label=Stars&labelColor=18181b&color=fafafa" alt="GitHub Stars" />
   </a>
   <a href="https://junndung.github.io/vibe-coding-for-everyone/">
-    <img src="https://img.shields.io/badge/Website-Live_Demo-0ea5e9?style=for-the-badge" alt="Live GitHub Pages Site" />
+    <img src="https://img.shields.io/badge/Docs_Site-Live-f97316?style=flat-square&labelColor=18181b" alt="Live GitHub Pages Site" />
   </a>
   <a href="../bin/vibe-init.mjs">
-    <img src="https://img.shields.io/badge/CLI-Zero_Dependencies-a78bfa?style=for-the-badge" alt="Zero Dependencies CLI" />
+    <img src="https://img.shields.io/badge/CLI-0_Dependencies-27272a?style=flat-square&labelColor=18181b" alt="Zero Dependencies CLI" />
+  </a>
+  <a href="../LICENSE">
+    <img src="https://img.shields.io/badge/License-MIT-27272a?style=flat-square&labelColor=18181b" alt="MIT License" />
   </a>
 </p>
 
@@ -105,7 +108,27 @@ your-project/
     └── memory-bank-sync/SKILL.md    # Khôi phục ngữ cảnh & lưu tiến độ nhanh
 ```
 
-> **Mẹo:** Chạy `npx github:JunnDung/vibe-coding-for-everyone list` để xem danh sách preset, agent và skill có sẵn.
+> [!TIP]
+> Muốn tick chọn cấu hình trực quan? Mở trang web tương tác tại **[junndung.github.io/vibe-coding-for-everyone](https://junndung.github.io/vibe-coding-for-everyone/)** hoặc chạy `npx github:JunnDung/vibe-coding-for-everyone list`.
+
+<details>
+<summary><strong>Kết quả mẫu khi chạy <code>vibe-init doctor</code> (Kiểm tra sức khỏe dự án)</strong></summary>
+
+```text
+Vibe Coding Doctor — Workspace Health Check (./my-app)
+
+  [PASS] AGENTS.md: Found (48 lines — lean & token-efficient)
+  [PASS] Agent entry files: Detected: CLAUDE.md, .cursor/rules/
+  [PASS] Spec-Driven Development (specs/): Found 4 spec markdown file(s)
+  [PASS] Memory Bank: Found memory-bank/progress.md for session handoffs
+  [PASS] Portable Skills (SKILL.md): Verified 12 valid SKILL.md file(s)
+  [PASS] .gitignore (.env safety): Excludes .env files from Git
+  [PASS] MCP secret scan: Checked 1 MCP config file(s) — zero hardcoded secrets
+
+Summary: 7 passed, 0 warnings, 0 failed.
+```
+
+</details>
 
 ---
 
@@ -208,7 +231,7 @@ Mọi đóng góp thêm `SKILL.md`, prompt thực chiến, template chuẩn, c�
 
 1. Fork repo & tạo nhánh mới (`git checkout -b feat/add-my-skill`).
 2. Chạy `npm test` để kiểm tra CLI, frontmatter của skill và toàn bộ link Markdown.
-3. Mở Pull Request — xem hướng dẫn chi tiết tại [CONTRIBUTING.md](../CONTRIBUTING.md).
+3. Mở Pull Request — xem thêm [CONTRIBUTING.md](../CONTRIBUTING.md), [CODE_OF_CONDUCT.md](../CODE_OF_CONDUCT.md) và [SECURITY.md](../SECURITY.md).
 
 ---
 
