@@ -114,4 +114,28 @@ Pick the **simplest** stack that matches your project — AI agents write signif
 
 ---
 
-← [Back to README](../README.md) | Next: [02 — Context Engineering & Spec-Driven Development →](./02-context-engineering-and-sdd.md)
+## Budget & Model-Selection Playbook
+
+You do **not** need the most expensive reasoning model for every edit. Match model tier to task difficulty:
+
+| Budget Tier | Recommended Combo | Best Usage Pattern |
+| --- | --- | --- |
+| **$0 / month (Free)** | **Cursor Hobby** + **Gemini CLI** (Google account free quota) | Use Cursor Tab/inline edits for small tweaks, Gemini CLI for reading big folders and multi-file edits |
+| **$20 / month (Solo Builder)** | **Cursor Pro** *or* **Claude Pro (Claude Code)** *or* **ChatGPT Plus (Codex CLI)** | Use a fast/balanced model for UI & boilerplate; switch to the top reasoning model for architecture, specs, and gnarly bugs |
+| **Power / Team Setup** | **Cursor** (editor & visual diffs) + **Claude Code / Codex CLI** (terminal agent) + **OpenCode** (BYOK fallback) | Run autonomous multi-file tasks and tests in terminal while reviewing diffs visually in Cursor |
+
+### OS-Specific Setup Tips (Avoid Day-1 Friction)
+- **Windows:** Prefer **PowerShell 7** or **WSL2 (Ubuntu)** for CLI agents. If `npm install -g` fails or commands aren't found, restart your terminal completely so `PATH` reloads, or run tools via `npx <package>`.
+- **macOS:** Install Homebrew (`brew.sh`) first so `brew install git node` stays clean and easy to upgrade.
+- **Linux:** Use `nvm` or `fnm` to manage Node.js LTS cleanly without needing `sudo npm install -g`.
+
+### Verify Your Environment in 10 Seconds
+```bash
+git --version && node --version && npm --version
+# Inside any project folder, run our built-in health check:
+npx github:JunnDung/vibe-coding-for-everyone doctor
+```
+
+---
+
+← [00 — Learning Paths](./00-start-here-learning-path.md) | Next: [02 — Context Engineering & Spec-Driven Development →](./02-context-engineering-and-sdd.md)

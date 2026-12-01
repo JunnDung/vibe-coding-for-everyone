@@ -43,6 +43,58 @@ AI helps you ship 5x faster — which also means you can ship bugs and security 
 
 ---
 
+## Real Code: Vulnerable AI Output vs. Production-Safe Fix
+
+Seeing exact patterns side-by-side makes security issues unmistakable during code review:
+
+### 1. Missing Ownership Check (IDOR)
+```typescript
+// VULNERABLE: Any logged-in user can delete another user's bookmark by changing :id
+export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+  await db.from("bookmarks").delete().eq("id", params.id);
+  return Response.json({ ok: true });
+}
+
+// SAFE: Derive user.id from verified server session AND scope the query
+export async function DELETE(_req: Request, { params }: { params: { id: string } }) {
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+
+  await db.from("bookmarks").delete().eq("id", params.id).eq("user_id", user.id);
+  return Response.json({ ok: true });
+}
+```
+
+### 2. SQL Injection via String Interpolation
+```typescript
+// VULNERABLE: Untrusted input concatenated straight into SQL
+const rows = await db.execute(`SELECT * FROM users WHERE email = '${req.query.email}'`);
+
+// SAFE: Parameterized query (or typed ORM like Drizzle / Prisma)
+const rows = await db.execute("SELECT * FROM users WHERE email = $1", [parsed.email]);
+```
+
+### 3. Exposed Server Secret in Client Bundle
+```typescript
+// VULNERABLE: NEXT_PUBLIC_ embeds this secret directly into browser JavaScript!
+const stripe = new Stripe(process.env.NEXT_PUBLIC_STRIPE_SECRET_KEY!);
+
+// SAFE: Server-only env var used strictly in API Routes / Server Actions
+const stripe = new Stripe(process.env.STRIPE_SECRET_KEY!);
+```
+
+### 4. Improper LLM Output Handling (OWASP LLM05)
+```typescript
+// VULNERABLE: Rendering raw LLM HTML directly enables XSS
+<div dangerouslySetInnerHTML={{ __html: aiResponse.html }} />
+
+// SAFE: Render plain text or sanitize with DOMPurify + validate structured JSON with Zod
+const safeData = ResponseSchema.parse(JSON.parse(aiResponse.text));
+<p>{safeData.summary}</p>
+```
+
+---
+
 ## Deployment Comparison
 
 | Platform | Best For | Free Tier Highlights |

@@ -73,4 +73,29 @@ git push
 
 ---
 
-← [04 — Security & Deployment](./04-security-and-deploy.md) | [Back to README →](../README.md)
+## "When You're Stuck" Diagnostic Flowchart
+
+```text
+Something broke?
+  │
+  ├─► Build / TypeScript error?
+  │     └─► Run `npm run lint && npm run build`, copy the FIRST error only (ignore cascade errors)
+  │
+  ├─► Runtime error in browser?
+  │     └─► Open DevTools (F12) → Console + Network tab → copy exact HTTP status + stack trace
+  │
+  ├─► Works locally, fails in production?
+  │     └─► Check hosting Build Logs → compare `.env.local` keys vs. hosting Dashboard env vars
+  │
+  └─► AI failed 2 attempts in a row on the same bug?
+        └─► STOP. Run `git checkout -- .` → `/clear` → restart with `skills/safe-debug/SKILL.md`
+```
+
+## Weekly 10-Minute Repo Hygiene Routine
+- Run `npx github:JunnDung/vibe-coding-for-everyone doctor` to verify `AGENTS.md` stays lean (<200 lines), `.gitignore` covers `.env`, and no secrets slipped into `.mcp.json`.
+- Prune stale entries from `memory-bank/progress.md` so only current phase + recent milestones remain.
+- Run `npm audit` and delete unused prototype files or dead branches.
+
+---
+
+← [04 — Security & Deployment](./04-security-and-deploy.md) | Next: [06 — Plain-Language Glossary →](./06-glossary.md)

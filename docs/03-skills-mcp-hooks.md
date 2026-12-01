@@ -23,9 +23,41 @@ Why developers love `SKILL.md`:
 | Skill | File | When to Trigger |
 | --- | --- | --- |
 | `spec-driven-feature` | [`skills/spec-driven-feature/SKILL.md`](../skills/spec-driven-feature/SKILL.md) | Planning and building any multi-file feature cleanly |
+| `test-first-tdd` | [`skills/test-first-tdd/SKILL.md`](../skills/test-first-tdd/SKILL.md) | Writing real failing tests first (Red → Green → Refactor) |
 | `safe-debug` | [`skills/safe-debug/SKILL.md`](../skills/safe-debug/SKILL.md) | Investigating bugs or test failures without blind guessing |
+| `pr-review` | [`skills/pr-review/SKILL.md`](../skills/pr-review/SKILL.md) | Skeptical staff-engineer diff review before merging a PR |
 | `pre-ship-security-audit` | [`skills/pre-ship-security-audit/SKILL.md`](../skills/pre-ship-security-audit/SKILL.md) | Auditing secrets, auth, XSS/SQLi, and OWASP LLM risks before deploy |
 | `memory-bank-sync` | [`skills/memory-bank-sync/SKILL.md`](../skills/memory-bank-sync/SKILL.md) | Resuming after `/clear` or saving session progress |
+
+### Write Your Own `SKILL.md` in 5 Minutes
+Create a folder `.agents/skills/<your-skill-name>/SKILL.md` (and copy/symlink into `.claude/skills/` if using Claude Code):
+
+```markdown
+---
+name: db-migration-safety
+description: Review or write SQL schema migrations with zero-downtime checks, rollback notes, and RLS verification. Use whenever creating or editing files in supabase/migrations/ or prisma/migrations/.
+---
+
+# Safe Database Migration Checklist
+1. Inspect existing tables and indexes before altering columns.
+2. Prefer additive changes (add nullable column -> backfill -> enforce NOT NULL) over destructive drops.
+3. Verify Row Level Security (RLS) policies cover SELECT, INSERT, UPDATE, and DELETE.
+4. Provide an explicit rollback SQL snippet and verify locally with `npm run db:reset`.
+```
+
+**Why the `description` field matters most:** Agents only load the YAML `name` and `description` at startup. Include **exact trigger phrases and file paths** in `description` so the agent knows *when* to load the full skill automatically.
+
+---
+
+## Decision Matrix: Rule vs. Skill vs. MCP vs. Hook vs. Subagent
+
+| If You Want To... | Use This | Why |
+| --- | --- | --- |
+| Apply short rules to **every** chat session (build commands, stack, style) | **`AGENTS.md` / `.cursor/rules/*.mdc`** | Always loaded — keep under 150 lines |
+| Teach a detailed **repeatable workflow** (TDD, PR review, migrations) | **Portable `SKILL.md`** | Loaded on-demand only when needed (saves tokens) |
+| Give the agent access to **live external data/tools** (docs, DB, browser, GitHub) | **MCP Server** | Connects live APIs without manual copy-pasting |
+| Enforce **deterministic checks** that AI can never accidentally skip | **Git / Agent Hooks** | Runs real scripts (`eslint`, `secretlint`, `npm test`) automatically |
+| Run noisy codebase research or parallel tasks without polluting main chat | **Subagent / Worktree** | Isolated context window returns only a crisp summary |
 
 ---
 

@@ -80,15 +80,49 @@ Detailed workflows belong in **on-demand `SKILL.md` files** so they only consume
 
 ## Context Hygiene (Preventing Context Rot)
 
-Long chat sessions degrade model accuracy. Follow this simple rhythm:
+Long chat sessions degrade model accuracy ("Context Rot") because dead stack traces, abandoned approaches, and irrelevant files crowd out your real rules.
 
-- **One session = one task or feature.**
-- **Watch context usage:** When a session gets long or switches topics, sync `memory-bank/progress.md`, then run `/compact` or `/clear`.
-- **Fresh start prompt:**
-  ```text
-  Read AGENTS.md, memory-bank/progress.md, and git status.
-  Tell me where we are and the exact next task before making any edits.
-  ```
+```text
+Context Fill Level     What Happens                        What To Do
+─────────────────────────────────────────────────────────────────────────────
+ 0% ── 45%  [████░░░░] Sharp, fast, follows AGENTS.md      Keep building tasks
+45% ── 65%  [██████░░] Slight drift on older constraints   Finish task → commit → /compact
+65% ── 100% [████████] Repeats bugs, ignores conventions   Sync progress.md → /clear NOW
+```
+
+### Before vs. After: Prompting That Actually Scales
+
+**Bad prompt (causes scope creep & silent bugs):**
+```text
+Add search and tags to my app and make the UI look really nice.
+```
+*Why it fails:* No file boundaries, no edge cases, no auth rules, no verification command—AI invents 12 files, skips validation, and breaks existing layout.
+
+**Context-engineered SDD prompt (predictable & testable):**
+```text
+Read AGENTS.md, memory-bank/progress.md, and specs/feature-spec.md.
+Implement ONLY Task T1 from specs/tasks.md (Zod query validator + pure filter helper).
+- Do NOT touch UI components or unrelated files.
+- Add 1 happy-path test and 2 edge-case tests (query > 100 chars, "%" wildcard escaping).
+- Run `npm run lint && npm test` and paste the exact output.
+```
+
+> **Want to see every filled-out file from a real project?** Open our complete worked example: [`examples/bookmark-manager-walkthrough/`](../examples/bookmark-manager-walkthrough/README.md).
+
+---
+
+## Git Safety Net Cheat Sheet
+
+Treat Git like **video-game save points**. Memorize these 6 recovery commands:
+
+| Situation | Exact Command |
+| --- | --- |
+| Save working progress after a small task | `git add -A && git commit -m "feat(scope): short summary"` |
+| AI ruined your unstaged edits — undo all changes since last commit | `git checkout -- .` (or `git restore .`) |
+| Also delete untracked junk files AI just created | `git clean -fd` *(preview first with `git clean -fdn`)* |
+| Try a risky refactor without touching `main` | `git checkout -b feat/experiment` |
+| See exactly what AI changed before committing | `git diff --stat` and `git diff` |
+| Undo the last commit cleanly while keeping files staged | `git reset --soft HEAD~1` |
 
 ---
 
