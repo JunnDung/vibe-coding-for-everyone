@@ -72,6 +72,9 @@ npx github:JunnDung/vibe-coding-for-everyone init --preset full --yes
 
 # Preview changes safely without writing anything
 npx github:JunnDung/vibe-coding-for-everyone init --dry-run
+
+# Audit any project's AI-readiness, AGENTS.md bloat, .env safety, and MCP secrets
+npx github:JunnDung/vibe-coding-for-everyone doctor
 ```
 
 ### What Gets Scaffolded
@@ -95,12 +98,24 @@ your-project/
 │   └── decisions.md                 # Architecture Decision Records (ADRs)
 └── .agents/skills/ & .claude/skills/
     ├── spec-driven-feature/SKILL.md # Specify -> Plan -> Atomic Build -> Verify
+    ├── test-first-tdd/SKILL.md      # Red -> Green -> Refactor TDD for AI agents
     ├── safe-debug/SKILL.md          # Reproduce -> Root Cause -> Regression Test -> Fix
+    ├── pr-review/SKILL.md           # Staff-level diff review before merging
     ├── pre-ship-security-audit/SKILL.md  # OWASP Web + LLM + Agentic AI audit
     └── memory-bank-sync/SKILL.md    # Instant context recovery & session handoff
 ```
 
 > **Tip:** Run `npx github:JunnDung/vibe-coding-for-everyone list` to inspect all presets, supported agents, and skills.
+
+---
+
+## 🧭 New Here? Follow a Guided Learning Path
+
+Not sure where to begin? Pick your track in **[00 — Start Here: Guided Learning Paths](./docs/00-start-here-learning-path.md)**:
+
+- **Total Beginner (7-Day Roadmap):** Step-by-step daily checkpoints from installing Git & Node to shipping a secure live HTTPS app.
+- **Experienced Developer (60-Minute Fast Track):** Upgrade from ad-hoc prompting to `AGENTS.md`, Context7/Playwright MCP, SDD + TDD, and automated review gates.
+- **Learn by Real Example:** Inspect our complete, filled-out **[DevMark Bookmark Manager Walkthrough](./examples/bookmark-manager-walkthrough/README.md)** — real `AGENTS.md`, EARS spec, technical plan, atomic tasks, ADRs, and exact prompts.
 
 ---
 
@@ -129,11 +144,12 @@ flowchart LR
 
 | Module | Path | What You Get |
 | --- | --- | --- |
-| **CLI Scaffolder** | [`bin/vibe-init.mjs`](./bin/vibe-init.mjs) | Zero-dependency Node.js CLI with `minimal`, `starter`, `full` presets, `--agents`, `--mcp`, `--dry-run` |
+| **CLI (`init` + `doctor`)** | [`bin/vibe-init.mjs`](./bin/vibe-init.mjs) | Zero-dependency Node.js CLI with `minimal`/`starter`/`full` presets, `--agents`, `--mcp`, `--dry-run`, and workspace health `doctor` |
 | **Ready Templates** | [`templates/`](./templates/) | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/project-core.mdc`, `mcp.json`, `specs/`, `memory-bank/` |
-| **Portable Skills** | [`skills/`](./skills/) | 4 production-ready `SKILL.md` skills compatible with Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode |
+| **Portable Skills** | [`skills/`](./skills/) | 6 production-ready `SKILL.md` skills compatible with Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode |
+| **Worked Example** | [`examples/bookmark-manager-walkthrough/`](./examples/bookmark-manager-walkthrough/README.md) | Complete end-to-end filled-out project walkthrough with real specs, plans, tasks, prompts, and ADRs |
 | **Prompt Library** | [`prompts/`](./prompts/) | 6 copy-paste prompt packs from Day-0 PRD to Security Audit & PR descriptions |
-| **Deep-Dive Docs** | [`docs/`](./docs/) | 5 focused, up-to-date engineering guides (no 1,800-line wall of text) |
+| **Deep-Dive Docs** | [`docs/`](./docs/) | 7 structured guides including Learning Paths, real vulnerable-vs-safe code examples, and Plain-Language Glossary |
 
 ---
 
@@ -157,11 +173,13 @@ All templates, `SKILL.md` skills, and MCP configs in this repo work across these
 
 Read only what you need right now:
 
-1. **[01 — AI Coding Agents & Environment Setup](./docs/01-agents-setup.md)** — Agent comparison, install commands, and recommended starter tech stacks.
-2. **[02 — Context Engineering & Spec-Driven Development](./docs/02-context-engineering-and-sdd.md)** — How to beat the "Vibe Hangover" with lean `AGENTS.md`, EARS specs, Memory Bank, and context hygiene.
-3. **[03 — Portable Skills (`SKILL.md`), MCP Servers, Hooks & Subagents](./docs/03-skills-mcp-hooks.md)** — Top 6 MCP servers (Context7, GitHub, Playwright, Supabase, Postgres, Filesystem), Skills over MCP, and automation hooks.
-4. **[04 — 7 Vibe Coding Pitfalls, Security Checklist & Deployment](./docs/04-security-and-deploy.md)** — OWASP Web + LLM + Agentic AI security guardrails, secret leak runbook, and 3-minute Vercel/Cloudflare/Railway deploys.
-5. **[05 — Curated Ecosystem, Tools & Troubleshooting](./docs/05-ecosystem-resources.md)** — Official docs, high-signal open-source repos, companion tools, and common fixes.
+0. **[00 — Start Here: Guided Learning Paths](./docs/00-start-here-learning-path.md)** — 7-Day Beginner Roadmap, 60-Minute Engineer Fast Track, and Team Rollout checklist.
+1. **[01 — AI Coding Agents & Environment Setup](./docs/01-agents-setup.md)** — Agent comparison, install commands, budget tiers ($0/$20/Team), OS tips, and starter tech stacks.
+2. **[02 — Context Engineering & Spec-Driven Development](./docs/02-context-engineering-and-sdd.md)** — Before/After prompts, Context Rot budget visual, EARS specs, Memory Bank, and Git safety-net cheat sheet.
+3. **[03 — Portable Skills (`SKILL.md`), MCP Servers, Hooks & Subagents](./docs/03-skills-mcp-hooks.md)** — Write your own `SKILL.md` in 5 minutes, Rule vs. Skill vs. MCP decision matrix, and top 6 MCP servers.
+4. **[04 — 7 Vibe Coding Pitfalls, Security Checklist & Deployment](./docs/04-security-and-deploy.md)** — Real vulnerable-vs-safe code examples (IDOR, SQLi, XSS, LLM05), OWASP checklist, and 3-minute deploys.
+5. **[05 — Curated Ecosystem, Tools & Troubleshooting](./docs/05-ecosystem-resources.md)** — Official docs, high-signal repos, "When You're Stuck" diagnostic flowchart, and weekly hygiene routine.
+6. **[06 — Plain-Language Glossary](./docs/06-glossary.md)** — Clear definitions for Context Rot, EARS, ADR, MCP, IDOR, Worktrees, Subagents, and more.
 
 ### Copy-Paste Prompt Packs
 - [`prompts/01-idea-to-prd.md`](./prompts/01-idea-to-prd.md) — Idea → Focused PRD & simplest production stack

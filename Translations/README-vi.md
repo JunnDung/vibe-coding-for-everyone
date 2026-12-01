@@ -72,6 +72,9 @@ npx github:JunnDung/vibe-coding-for-everyone init --preset full --yes
 
 # Xem trước những file sẽ tạo mà không ghi lên ổ cứng
 npx github:JunnDung/vibe-coding-for-everyone init --dry-run
+
+# Kiểm tra sức khỏe dự án (AGENTS.md, .gitignore/.env, skill frontmatter, rà soát secret trong MCP)
+npx github:JunnDung/vibe-coding-for-everyone doctor
 ```
 
 ### Cấu trúc file được tạo tự động
@@ -95,12 +98,24 @@ your-project/
 │   └── decisions.md                 # Ghi nhận quyết định kiến trúc (ADR)
 └── .agents/skills/ & .claude/skills/
     ├── spec-driven-feature/SKILL.md # Spec -> Plan -> Code từng task -> Verify
+    ├── test-first-tdd/SKILL.md      # Quy trình TDD (Red -> Green -> Refactor) cho AI agent
     ├── safe-debug/SKILL.md          # Tái hiện -> Tìm nguyên nhân gốc -> Test -> Fix
+    ├── pr-review/SKILL.md           # Review PR/diff chuẩn staff engineer trước khi merge
     ├── pre-ship-security-audit/SKILL.md  # Audit bảo mật OWASP Web + LLM trước deploy
     └── memory-bank-sync/SKILL.md    # Khôi phục ngữ cảnh & lưu tiến độ nhanh
 ```
 
 > **Mẹo:** Chạy `npx github:JunnDung/vibe-coding-for-everyone list` để xem danh sách preset, agent và skill có sẵn.
+
+---
+
+## 🧭 Mới bắt đầu? Chọn lộ trình học phù hợp
+
+Đừng đọc dàn trải — mở ngay **[00 — Lộ trình học theo trình độ](../docs/00-start-here-learning-path.md)**:
+
+- **Người mới hoàn toàn (Lộ trình 7 ngày):** Checklist từng ngày từ cài Git/Node đến deploy sản phẩm HTTPS thật lên internet.
+- **Lập trình viên đã có kinh nghiệm (60 phút tăng tốc):** Nâng cấp quy trình sang `AGENTS.md`, MCP (Context7/Playwright), SDD + TDD và `doctor`.
+- **Học qua ví dụ hoàn chỉnh:** Xem dự án mẫu đã điền sẵn mọi file tại **[DevMark Bookmark Manager Walkthrough](../examples/bookmark-manager-walkthrough/README.md)** — kèm prompt thật, spec EARS thật, plan, tasks và ADR.
 
 ---
 
@@ -129,11 +144,12 @@ flowchart LR
 
 | Thành phần | Đường dẫn | Công dụng |
 | --- | --- | --- |
-| **CLI Khởi tạo** | [`bin/vibe-init.mjs`](../bin/vibe-init.mjs) | Công cụ Node.js 0 dependency với preset `minimal`, `starter`, `full`, cờ `--agents`, `--mcp`, `--dry-run` |
+| **CLI (`init` + `doctor`)** | [`bin/vibe-init.mjs`](../bin/vibe-init.mjs) | Công cụ Node.js 0 dependency với preset `minimal`/`starter`/`full`, `--agents`, `--mcp`, `--dry-run` và lệnh kiểm tra sức khỏe `doctor` |
 | **Bộ Template chuẩn** | [`templates/`](../templates/) | `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.cursor/rules/project-core.mdc`, `mcp.json`, `specs/`, `memory-bank/` |
-| **Portable Agent Skills** | [`skills/`](../skills/) | 4 skill chuẩn `SKILL.md` chạy chung cho Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode |
+| **Portable Agent Skills** | [`skills/`](../skills/) | 6 skill chuẩn `SKILL.md` chạy chung cho Claude Code, Codex CLI, Cursor, Gemini CLI, OpenCode |
+| **Ví dụ hoàn chỉnh** | [`examples/bookmark-manager-walkthrough/`](../examples/bookmark-manager-walkthrough/README.md) | Dự án mẫu điền sẵn đầy đủ `AGENTS.md`, spec EARS, plan, tasks, prompt thật và ADR |
 | **Thư viện Prompt** | [`prompts/`](../prompts/) | 6 nhóm prompt thực chiến copy-paste dùng ngay từ PRD đến Security Audit & PR |
-| **Tài liệu chuyên sâu** | [`docs/`](../docs/) | 5 bài hướng dẫn gọn gàng, cập nhật thực tế (thay vì 1 file README gần 2.000 dòng) |
+| **Tài liệu chuyên sâu** | [`docs/`](../docs/) | 7 bài hướng dẫn chi tiết gồm Lộ trình học, ví dụ code lỗi vs. chuẩn bảo mật, và Từ điển thuật ngữ |
 
 ---
 
@@ -157,11 +173,13 @@ Toàn bộ template, `SKILL.md` và cấu hình MCP trong repo đều tương th
 
 Đọc đúng phần bạn cần theo tiến độ dự án:
 
-1. **[01 — Cài đặt & chọn AI Coding Agent](../docs/01-agents-setup.md)** — So sánh chi tiết, lệnh cài đặt chuẩn và gợi ý Tech Stack tối ưu cho AI.
-2. **[02 — Context Engineering & Spec-Driven Development](../docs/02-context-engineering-and-sdd.md)** — Cách trị "Vibe Hangover" bằng `AGENTS.md` tinh gọn, spec chuẩn EARS, Memory Bank và quản lý context.
-3. **[03 — Portable Skills (`SKILL.md`), MCP Servers, Hooks & Subagents](../docs/03-skills-mcp-hooks.md)** — Top 6 MCP server hữu ích nhất (Context7, GitHub, Playwright, Supabase, Postgres, Filesystem), Skills over MCP và hooks tự động.
-4. **[04 — 7 lỗi Vibe Coding phổ biến, Bảo mật & Deploy](../docs/04-security-and-deploy.md)** — Checklist OWASP Web + LLM + Agentic AI, xử lý sự cố lộ secret và deploy lên Vercel/Cloudflare/Railway trong 3 phút.
-5. **[05 — Hệ sinh thái, Công cụ & Xử lý lỗi thường gặp](../docs/05-ecosystem-resources.md)** — Tài nguyên chính thức, repo mã nguồn mở chất lượng và cách gỡ kẹt nhanh.
+0. **[00 — Bắt đầu từ đây: Lộ trình học theo trình độ](../docs/00-start-here-learning-path.md)** — Lộ trình 7 ngày cho người mới, 60 phút cho coder và checklist triển khai cho team.
+1. **[01 — Cài đặt & chọn AI Coding Agent](../docs/01-agents-setup.md)** — So sánh công cụ, chiến lược ngân sách ($0/$20/Team), mẹo Windows/macOS/Linux và Tech Stack tối ưu.
+2. **[02 — Context Engineering & Spec-Driven Development](../docs/02-context-engineering-and-sdd.md)** — So sánh prompt xấu vs. chuẩn, biểu đồ chống Context Rot, spec EARS và bảng lệnh Git cứu nguy.
+3. **[03 — Portable Skills (`SKILL.md`), MCP Servers, Hooks & Subagents](../docs/03-skills-mcp-hooks.md)** — Tự viết `SKILL.md` trong 5 phút, ma trận chọn Rule/Skill/MCP/Hook và top 6 MCP server.
+4. **[04 — 7 lỗi Vibe Coding phổ biến, Bảo mật & Deploy](../docs/04-security-and-deploy.md)** — Ví dụ code lỗi bảo mật vs. đã fix (IDOR, SQLi, XSS, LLM05), checklist OWASP và deploy 3 phút.
+5. **[05 — Hệ sinh thái, Công cụ & Xử lý lỗi thường gặp](../docs/05-ecosystem-resources.md)** — Tài nguyên chính thức, sơ đồ gỡ kẹt khi gặp lỗi và thói quen bảo trì repo 10 phút/tuần.
+6. **[06 — Từ điển thuật ngữ AI Coding dễ hiểu](../docs/06-glossary.md)** — Giải thích dễ hiểu cho Context Rot, EARS, ADR, MCP, IDOR, Worktree, Subagent...
 
 ### Bộ Prompt Copy-Paste Theo Giai Đoạn
 - [`prompts/01-idea-to-prd.md`](../prompts/01-idea-to-prd.md) — Từ ý tưởng sang PRD gọn & chọn Tech Stack đơn giản nhất

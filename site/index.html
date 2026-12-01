@@ -803,7 +803,7 @@
           <path d="M33 42H46" stroke="#F97316" stroke-width="5" stroke-linecap="square"/>
         </svg>
         <span class="brand-name">vibe-coding</span>
-        <span class="brand-ver">v2.0</span>
+        <span class="brand-ver">v2.1</span>
       </a>
 
       <nav class="nav" aria-label="Primary">
@@ -865,8 +865,8 @@
 
           <div class="hero-meta">
             <span><strong>0</strong> dependencies</span>
-            <span><strong>5+</strong> coding agents</span>
-            <span><strong>MIT</strong> license</span>
+            <span><strong>6</strong> SKILL.md workflows</span>
+            <span><strong>7</strong> playbook guides</span>
             <span><strong>EN / VI</strong> docs</span>
           </div>
         </div>
@@ -977,6 +977,14 @@
                 <label class="chk"><input type="checkbox" id="optDryRun" /> --dry-run preview</label>
               </div>
             </div>
+
+            <div style="border-top:1px solid var(--border);padding-top:18px">
+              <span class="ctrl-label" data-i18n="lbl_doctor">Workspace Health Check</span>
+              <div class="quick-cmd" style="max-width:none;padding:8px 10px 8px 12px;font-size:12px">
+                <div class="quick-cmd-text"><span class="prompt">$</span><span id="doctorCmd">npx github:JunnDung/vibe-coding-for-everyone doctor</span></div>
+                <button type="button" class="copy-mini" id="copyDoctor">Copy</button>
+              </div>
+            </div>
           </div>
 
           <div class="scaf-output">
@@ -1044,7 +1052,7 @@
         <div class="sec-head">
           <div>
             <span class="sec-num">04 / PORTABLE SKILLS</span>
-            <h2 data-i18n="s4_title">Four battle-tested SKILL.md workflows.</h2>
+            <h2 data-i18n="s4_title">Six battle-tested SKILL.md workflows.</h2>
           </div>
           <p data-i18n="s4_desc">Progressive YAML frontmatter loading keeps your context window light until a skill is actually needed.</p>
         </div>
@@ -1060,11 +1068,27 @@
           </div>
           <div class="matrix-cell">
             <div class="cell-top">
+              <span class="cell-title">test-first-tdd</span>
+              <span class="cell-tag">SKILL.md</span>
+            </div>
+            <p data-i18n="sk5">Strict Red → Green → Refactor TDD loop so AI verifies real behavior and edge cases instead of writing fake tests.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/test-first-tdd/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
+          </div>
+          <div class="matrix-cell">
+            <div class="cell-top">
               <span class="cell-title">safe-debug</span>
               <span class="cell-tag">SKILL.md</span>
             </div>
             <p data-i18n="sk2">Reproduce locally first, rank root-cause hypotheses with file:line evidence, write a regression test, then patch cleanly.</p>
             <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/safe-debug/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
+          </div>
+          <div class="matrix-cell">
+            <div class="cell-top">
+              <span class="cell-title">pr-review</span>
+              <span class="cell-tag">SKILL.md</span>
+            </div>
+            <p data-i18n="sk6">Skeptical staff-engineer review of branch diffs checking edge cases, test quality, scope creep, and security before merge.</p>
+            <a class="cell-link" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/skills/pr-review/SKILL.md" target="_blank" rel="noreferrer">Read source ↗</a>
           </div>
           <div class="matrix-cell">
             <div class="cell-top">
@@ -1159,40 +1183,55 @@
           <div class="index-panel">
             <div class="index-head">
               <span>docs/</span>
-              <span>5 guides</span>
+              <span>7 guides</span>
             </div>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/00-start-here-learning-path.md" target="_blank" rel="noreferrer">
+              <span class="index-num">00</span>
+              <div><strong data-i18n="d0_t">Start Here: Guided Learning Paths</strong><span data-i18n="d0_d">7-Day Beginner Roadmap, 60-Min Engineer Track &amp; Team Rollout</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/01-agents-setup.md" target="_blank" rel="noreferrer">
               <span class="index-num">01</span>
-              <div><strong data-i18n="d1_t">AI Agents &amp; Environment Setup</strong><span data-i18n="d1_d">Install commands, comparison, and starter stacks</span></div>
+              <div><strong data-i18n="d1_t">AI Agents &amp; Environment Setup</strong><span data-i18n="d1_d">Install commands, budget tiers, OS tips, and starter stacks</span></div>
               <span class="index-arrow">↗</span>
             </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/02-context-engineering-and-sdd.md" target="_blank" rel="noreferrer">
               <span class="index-num">02</span>
-              <div><strong data-i18n="d2_t">Context Engineering &amp; SDD</strong><span data-i18n="d2_d">4-layer context setup, EARS specs, and context hygiene</span></div>
+              <div><strong data-i18n="d2_t">Context Engineering &amp; SDD</strong><span data-i18n="d2_d">Before/After prompts, Context Rot budget, EARS &amp; Git safety net</span></div>
               <span class="index-arrow">↗</span>
             </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/03-skills-mcp-hooks.md" target="_blank" rel="noreferrer">
               <span class="index-num">03</span>
-              <div><strong data-i18n="d3_t">Skills, MCP, Hooks &amp; Subagents</strong><span data-i18n="d3_d">Top 6 MCP servers (Context7, Playwright, GitHub, Supabase)</span></div>
+              <div><strong data-i18n="d3_t">Skills, MCP, Hooks &amp; Subagents</strong><span data-i18n="d3_d">Write your own SKILL.md in 5 min + top 6 MCP servers</span></div>
               <span class="index-arrow">↗</span>
             </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/04-security-and-deploy.md" target="_blank" rel="noreferrer">
               <span class="index-num">04</span>
-              <div><strong data-i18n="d4_t">7 Pitfalls, Security &amp; Deployment</strong><span data-i18n="d4_d">OWASP Web + LLM checklist, secret rotation, Vercel/Cloudflare</span></div>
+              <div><strong data-i18n="d4_t">7 Pitfalls, Security &amp; Deployment</strong><span data-i18n="d4_d">Vulnerable vs. safe code (IDOR/SQLi/XSS/LLM05) &amp; deploys</span></div>
               <span class="index-arrow">↗</span>
             </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/05-ecosystem-resources.md" target="_blank" rel="noreferrer">
               <span class="index-num">05</span>
-              <div><strong data-i18n="d5_t">Ecosystem &amp; Troubleshooting</strong><span data-i18n="d5_d">Curated open-source repos, tools, and common fixes</span></div>
+              <div><strong data-i18n="d5_t">Ecosystem &amp; Troubleshooting</strong><span data-i18n="d5_d">Diagnostic flowchart, curated repos &amp; weekly hygiene routine</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/docs/06-glossary.md" target="_blank" rel="noreferrer">
+              <span class="index-num">06</span>
+              <div><strong data-i18n="d6_t">Plain-Language AI Glossary</strong><span data-i18n="d6_d">Clear mental models for Context Rot, EARS, ADR, MCP, IDOR</span></div>
               <span class="index-arrow">↗</span>
             </a>
           </div>
 
           <div class="index-panel">
             <div class="index-head">
-              <span>prompts/</span>
-              <span>6 packs</span>
+              <span>prompts/ &amp; examples/</span>
+              <span>6 packs + 1 walkthrough</span>
             </div>
+            <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/examples/bookmark-manager-walkthrough/README.md" target="_blank" rel="noreferrer">
+              <span class="index-num" style="color:var(--accent)">EX</span>
+              <div><strong data-i18n="ex_t">Worked Example: DevMark Walkthrough</strong><span data-i18n="ex_d">Real filled-out AGENTS.md, EARS spec, plan, tasks, prompts &amp; ADRs</span></div>
+              <span class="index-arrow">↗</span>
+            </a>
             <a class="index-row" href="https://github.com/JunnDung/vibe-coding-for-everyone/blob/main/prompts/01-idea-to-prd.md" target="_blank" rel="noreferrer">
               <span class="index-num">01</span>
               <div><strong data-i18n="p1_t">Idea to PRD &amp; Tech Stack</strong><span data-i18n="p1_d">Scope an MVP ruthlessly and pick the simplest stack</span></div>
@@ -1328,7 +1367,7 @@ Follow AGENTS.md at the repository root.
         g4_t: 'Portable open standards:', g4_d: 'AGENTS.md, SKILL.md, and MCP work identically across every modern agent.',
         s2_title: 'Scaffold your workspace in 30 seconds.',
         s2_desc: 'Zero external packages. Runs directly via Node 18+ npx and never overwrites your existing files unless you explicitly pass --force.',
-        lbl_preset: 'Preset', lbl_agents: 'Target Agents', lbl_opts: 'Flags',
+        lbl_preset: 'Preset', lbl_agents: 'Target Agents', lbl_opts: 'Flags', lbl_doctor: 'Workspace Health Check',
         s3_title: 'Five disciplined stages from idea to ship.',
         s3_desc: 'Each stage produces a concrete Markdown artifact or verified commit—zero hand-waving, zero lost context.',
         w1_t: 'Specify', w1_d: 'Write EARS requirements and a strict Out of Scope list before touching code.',
@@ -1336,12 +1375,14 @@ Follow AGENTS.md at the repository root.
         w3_t: 'Atomic Build', w3_d: 'Execute one small task at a time with happy-path and edge-case tests.',
         w4_t: 'Verify & Save', w4_d: 'Run lint, tests, and build. Commit immediately as your Git save point.',
         w5_t: 'Audit & Ship', w5_d: 'Run OWASP Web + LLM audit, verify preview deployment, and release cleanly.',
-        s4_title: 'Four battle-tested SKILL.md workflows.',
+        s4_title: 'Six battle-tested SKILL.md workflows.',
         s4_desc: 'Progressive YAML frontmatter loading keeps your context window light until a skill is actually needed.',
         sk1: 'Enforces Constitution → EARS Spec → Technical Plan → Atomic Build → Verification for every multi-file feature.',
         sk2: 'Reproduce locally first, rank root-cause hypotheses with file:line evidence, write a regression test, then patch cleanly.',
         sk3: 'Audits secrets, server-side auth/IDOR, SQLi/XSS, dependencies, and OWASP LLM/Agentic AI risks before every deploy.',
         sk4: 'Restores state in 5 bullets after /clear and keeps progress.md and architectural ADRs crisp at session end.',
+        sk5: 'Strict Red → Green → Refactor TDD loop so AI verifies real behavior and edge cases instead of writing fake tests.',
+        sk6: 'Skeptical staff-engineer review of branch diffs checking edge cases, test quality, scope creep, and security before merge.',
         s5_title: 'Configure once. Switch agents freely.',
         s5_desc: 'No single-vendor lock-in. Every template maps cleanly to the native instruction file of your favorite tool.',
         th_type: 'Environment', th_strength: 'Primary Strength', th_files: 'Context Entry',
@@ -1352,11 +1393,14 @@ Follow AGENTS.md at the repository root.
         ag5: 'Multi-model BYOK & local weights, complete provider independence',
         s6_title: 'Modular engineering manual & prompts.',
         s6_desc: 'Clean, scannable reference docs and copy-paste prompts organized by delivery stage.',
-        d1_t: 'AI Agents & Environment Setup', d1_d: 'Install commands, comparison, and starter stacks',
-        d2_t: 'Context Engineering & SDD', d2_d: '4-layer context setup, EARS specs, and context hygiene',
-        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP servers (Context7, Playwright, GitHub, Supabase)',
-        d4_t: '7 Pitfalls, Security & Deployment', d4_d: 'OWASP Web + LLM checklist, secret rotation, Vercel/Cloudflare',
-        d5_t: 'Ecosystem & Troubleshooting', d5_d: 'Curated open-source repos, tools, and common fixes',
+        d0_t: 'Start Here: Guided Learning Paths', d0_d: '7-Day Beginner Roadmap, 60-Min Engineer Track & Team Rollout',
+        d1_t: 'AI Agents & Environment Setup', d1_d: 'Install commands, budget tiers, OS tips, and starter stacks',
+        d2_t: 'Context Engineering & SDD', d2_d: 'Before/After prompts, Context Rot budget, EARS & Git safety net',
+        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Write your own SKILL.md in 5 min + top 6 MCP servers',
+        d4_t: '7 Pitfalls, Security & Deployment', d4_d: 'Vulnerable vs. safe code (IDOR/SQLi/XSS/LLM05) & deploys',
+        d5_t: 'Ecosystem & Troubleshooting', d5_d: 'Diagnostic flowchart, curated repos & weekly hygiene routine',
+        d6_t: 'Plain-Language AI Glossary', d6_d: 'Clear mental models for Context Rot, EARS, ADR, MCP, IDOR',
+        ex_t: 'Worked Example: DevMark Walkthrough', ex_d: 'Real filled-out AGENTS.md, EARS spec, plan, tasks, prompts & ADRs',
         p1_t: 'Idea to PRD & Tech Stack', p1_d: 'Scope an MVP ruthlessly and pick the simplest stack',
         p2_t: 'Spec-Driven Feature & Plan', p2_d: 'EARS specification, file map, and atomic task list',
         p3_t: 'Atomic Build & Context Sync', p3_d: 'Execute 1 task cleanly, resume after /clear, update memory',
@@ -1387,7 +1431,7 @@ Follow AGENTS.md at the repository root.
         g4_t: 'Chuẩn mở đa công cụ:', g4_d: 'AGENTS.md, SKILL.md và MCP dùng chung mượt mà trên mọi coding agent hiện đại.',
         s2_title: 'Khởi tạo workspace chuẩn trong 30 giây.',
         s2_desc: 'Không cài đặt thư viện ngoài. Chạy thẳng qua npx (Node 18+) và không bao giờ ghi đè file đã tồn tại trừ khi bạn truyền cờ --force.',
-        lbl_preset: 'Chọn Preset', lbl_agents: 'AI Agents sử dụng', lbl_opts: 'Tùy chọn',
+        lbl_preset: 'Chọn Preset', lbl_agents: 'AI Agents sử dụng', lbl_opts: 'Tùy chọn', lbl_doctor: 'Kiểm tra sức khỏe dự án',
         s3_title: 'Năm bước kỷ luật từ ý tưởng đến sản phẩm.',
         s3_desc: 'Mỗi bước tạo ra một tài liệu Markdown rõ ràng hoặc một commit đã kiểm thử — không mơ hồ, không rơi rớt ngữ cảnh.',
         w1_t: 'Đặc tả (Spec)', w1_d: 'Viết yêu cầu chuẩn EARS và ranh giới Out of Scope rõ ràng trước khi đụng vào code.',
@@ -1395,12 +1439,14 @@ Follow AGENTS.md at the repository root.
         w3_t: 'Code từng task', w3_d: 'Thực thi từng task nhỏ độc lập kèm unit/edge-case test tương ứng.',
         w4_t: 'Kiểm thử & Lưu', w4_d: 'Chạy lint, test, build rồi commit ngay như save game trước khi chuyển task.',
         w5_t: 'Audit & Deploy', w5_d: 'Audit bảo mật OWASP Web + LLM, test trên preview URL rồi release an toàn.',
-        s4_title: 'Bốn quy trình SKILL.md thực chiến.',
+        s4_title: 'Sáu quy trình SKILL.md thực chiến.',
         s4_desc: 'Nạp thông minh theo YAML frontmatter để chỉ tiêu tốn token khi đúng tác vụ cần dùng.',
         sk1: 'Áp dụng chặt chẽ Constitution → EARS Spec → Technical Plan → Code từng task → Verify cho mọi tính năng đa file.',
         sk2: 'Tái hiện lỗi cục bộ trước, xếp hạng nguyên nhân gốc kèm dẫn chứng file:line, viết regression test rồi mới sửa.',
         sk3: 'Kiểm tra lộ secret, auth/IDOR phía server, SQLi/XSS, dependencies và rủi ro OWASP LLM/Agentic AI trước mỗi lần deploy.',
         sk4: 'Tóm tắt lại trạng thái trong 5 gạch đầu dòng sau /clear và đồng bộ progress.md + ADR cuối mỗi buổi code.',
+        sk5: 'Chu trình TDD Red → Green → Refactor nghiêm ngặt giúp AI test đúng hành vi thật và edge case thay vì viết test hình thức.',
+        sk6: 'Review PR/diff góc nhìn staff engineer: kiểm tra logic, edge case, chất lượng test, phạm vi và bảo mật trước khi merge.',
         s5_title: 'Cấu hình một lần. Đổi agent tùy thích.',
         s5_desc: 'Không phụ thuộc một hãng AI nào. Mọi template đều khớp tự nhiên với file ngữ cảnh gốc của từng công cụ.',
         th_type: 'Môi trường', th_strength: 'Thế mạnh nổi bật', th_files: 'File ngữ cảnh',
@@ -1411,11 +1457,14 @@ Follow AGENTS.md at the repository root.
         ag5: 'Mã nguồn mở, tự chọn model BYOK / local, hoàn toàn độc lập',
         s6_title: 'Cẩm nang kỹ thuật & thư viện prompt.',
         s6_desc: 'Tài liệu chia mô-đun gọn gàng và bộ prompt copy-paste theo đúng từng giai đoạn xây sản phẩm.',
-        d1_t: 'AI Agents & Cài đặt môi trường', d1_d: 'Lệnh cài chuẩn, bảng so sánh và tech stack dễ code với AI',
-        d2_t: 'Context Engineering & SDD', d2_d: 'Kiến trúc ngữ cảnh 4 lớp, spec EARS và quản lý context',
-        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Top 6 MCP server nên cài (Context7, Playwright, GitHub, Supabase)',
-        d4_t: '7 lỗi phổ biến, Bảo mật & Deploy', d4_d: 'Checklist OWASP Web + LLM, xoay key khi lộ, deploy Vercel/Cloudflare',
-        d5_t: 'Hệ sinh thái & Gỡ lỗi nhanh', d5_d: 'Các repo mã nguồn mở chất lượng, công cụ phụ trợ và cách xử lý lỗi',
+        d0_t: 'Bắt đầu từ đây: Lộ trình học', d0_d: 'Lộ trình 7 ngày cho người mới, 60 phút cho coder & Team Rollout',
+        d1_t: 'AI Agents & Cài đặt môi trường', d1_d: 'Lệnh cài chuẩn, chiến lược ngân sách, mẹo OS & tech stack',
+        d2_t: 'Context Engineering & SDD', d2_d: 'So sánh prompt, biểu đồ Context Rot, EARS & bảng lệnh Git cứu nguy',
+        d3_t: 'Skills, MCP, Hooks & Subagents', d3_d: 'Tự viết SKILL.md trong 5 phút + top 6 MCP server nên cài',
+        d4_t: '7 lỗi phổ biến, Bảo mật & Deploy', d4_d: 'Code lỗi vs. an toàn (IDOR/SQLi/XSS/LLM05) & deploy 3 phút',
+        d5_t: 'Hệ sinh thái & Gỡ lỗi nhanh', d5_d: 'Sơ đồ gỡ kẹt khi gặp lỗi, repo hay & lịch dọn repo hằng tuần',
+        d6_t: 'Từ điển thuật ngữ AI dễ hiểu', d6_d: 'Giải thích trực quan Context Rot, EARS, ADR, MCP, IDOR',
+        ex_t: 'Ví dụ hoàn chỉnh: DevMark Walkthrough', ex_d: 'Full file thật AGENTS.md, spec EARS, plan, tasks, prompt & ADR',
         p1_t: 'Từ Ý tưởng đến PRD & Tech Stack', p1_d: 'Chốt phạm vi MVP gọn gàng và chọn stack đơn giản nhất',
         p2_t: 'Viết Spec & Technical Plan', p2_d: 'Đặc tả EARS, danh sách file và chia task nhỏ',
         p3_t: 'Code từng task & Đồng bộ bộ nhớ', p3_d: 'Code đúng 1 task, khôi phục sau /clear, cập nhật progress',
@@ -1480,7 +1529,7 @@ Follow AGENTS.md at the repository root.
       } else {
         rows.push(['specs/{constitution,feature-spec,plan,tasks}.md', 'SDD kit (4 files)']);
         rows.push(['memory-bank/*.md', 'project memory & ADRs (6 files)']);
-        rows.push(['.agents/skills/*/SKILL.md', '4 portable skills']);
+        rows.push(['.agents/skills/*/SKILL.md', '6 portable skills']);
         if (selectedAgents.includes('claude') || currentPreset === 'full') {
           rows.push(['.claude/skills/*/SKILL.md', 'Claude Code skill sync']);
         }
@@ -1527,6 +1576,7 @@ Follow AGENTS.md at the repository root.
     }
     bindCopy('copyHero', 'heroCmd');
     bindCopy('copyCmd', 'cliOutput');
+    bindCopy('copyDoctor', 'doctorCmd');
 
     document.getElementById('themeToggle').addEventListener('click', () => {
       const root = document.documentElement;
